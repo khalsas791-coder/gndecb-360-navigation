@@ -1599,7 +1599,6 @@ body, html {
 .mobile-chips-bar,
 .mobile-right-rail,
 .experience-switcher-micro,
-.mobile-floor-picker,
 .mobile-place-sheet,
 .mobile-zoom-controls,
 .mobile-drawer-topbar {
@@ -1905,61 +1904,6 @@ body, html {
     height: 16px;
     border-radius: 2px;
     background: linear-gradient(to bottom, #f43f5e 50%, #cbd5e1 50%);
-  }
-
-  /* Vertical Level / Floor Selector inside Rail */
-  .mobile-floor-picker {
-    display: flex !important;
-    flex-direction: column;
-    position: static;
-    transform: none;
-    gap: 3px;
-    background: rgba(13, 21, 38, 0.90);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    padding: 4px 3px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 9999px;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
-    pointer-events: auto;
-    overflow-y: auto;
-    scrollbar-width: none;
-    max-height: 100%;
-  }
-
-  .mobile-floor-picker::-webkit-scrollbar {
-    display: none;
-  }
-
-  .floor-level-btn {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    min-height: 32px;
-    border-radius: 50%;
-    border: 1px solid transparent;
-    background: transparent;
-    color: #94a3b8;
-    font-size: 0.70rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    padding: 0;
-  }
-
-  .floor-level-btn.active {
-    background: linear-gradient(135deg, #00f0ff 0%, #0077ff 100%);
-    color: #050b14;
-    font-weight: 800;
-    box-shadow: 0 0 14px rgba(0, 240, 255, 0.65);
-    border-color: rgba(255, 255, 255, 0.45);
-  }
-
-  .floor-level-btn:active {
-    transform: scale(0.92);
   }
 
   /* Zoom In / Zoom Out / Reset Pill inside Rail */

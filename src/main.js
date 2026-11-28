@@ -685,9 +685,6 @@ function initApp() {
           </div>
         </button>
 
-        <!-- Vertical Level / Floor Selector -->
-        <div class="mobile-floor-picker" id="mobile-floor-picker" aria-label="Floor Level Selector"></div>
-
         <!-- Mobile Zoom In / Zoom Out / Full Zoom Out Pill -->
         <div class="mobile-zoom-controls" id="mobile-zoom-controls" aria-label="Zoom In and Out">
           <button type="button" class="mobile-zoom-btn" id="mobile-btn-zoom-in" title="Zoom In (+)" aria-label="Zoom In">
@@ -1281,52 +1278,6 @@ function renderSceneQuickBar() {
 }
 
 /**
- * Render Google Maps vertical indoor level / floor selector for mobile
- */
-function renderMobileFloorPicker() {
-  const container = document.getElementById('mobile-floor-picker');
-  if (!container) return;
-
-  if (currentSection === 'hostel') {
-    const levels = [
-      { id: 'f5_entrance', label: '5', title: 'Floor 5 & Gurudwara Sahib', scenes: ['f5_entrance', 'f5_corridor1', 'f5_corridor2', 'f5_corridor3', 'f5_corridor7', 'f5_corridor8', 'f5_gurudwara', 'room_525'] },
-      { id: 'floor4', label: '4', title: 'Floor 4 Corridor', scenes: ['floor4'] },
-      { id: 'floor3', label: '3', title: 'Floor 3 Residence Corridor', scenes: ['floor3'] },
-      { id: 'floor2', label: '2', title: 'Floor 2 Residence Corridor', scenes: ['floor2', 'f2_entrance', 'f2_corridor1', 'f2_corridor2', 'f2_corridor3'] },
-      { id: 'lobby', label: 'G', title: 'Ground Floor Lobby & Reception', scenes: ['lobby', 'exterior', 'outer_gym', 'gate0', 'gate1', 'gate2', 'way_to_gym', 'main_gym'] },
-      { id: 'mess', label: 'M', title: 'Hostel Dining Hall & Mess', scenes: ['mess', 'mess2'] }
-    ];
-
-    container.innerHTML = levels.map(lvl => {
-      const isActive = lvl.scenes.includes(currentSceneId);
-      return `
-        <button type="button" class="floor-level-btn ${isActive ? 'active' : ''}" data-scene="${lvl.id}" title="${lvl.title}">
-          <span>${lvl.label}</span>
-        </button>
-      `;
-    }).join('');
-  } else {
-    const levels = [
-      { id: 'campus_main_gate', label: 'MG', title: 'College Main Gate', scenes: ['campus_main_gate'] },
-      { id: 'campus_second_gate', label: '2G', title: 'College 2nd Gate', scenes: ['campus_second_gate', 'campus_parking'] },
-      { id: 'campus_main_block', label: 'MB', title: 'Main Academic Block', scenes: ['campus_main_block'] },
-      { id: 'campus_canteen', label: 'CAN', title: 'Central Canteen', scenes: ['campus_canteen'] },
-      { id: 'campus_auditorium', label: 'AUD', title: 'University Auditorium', scenes: ['campus_auditorium'] },
-      { id: 'campus_ground', label: 'GRD', title: 'Athletics Ground', scenes: ['campus_ground', 'campus_sports_room'] }
-    ];
-
-    container.innerHTML = levels.map(lvl => {
-      const isActive = lvl.scenes.includes(currentSceneId);
-      return `
-        <button type="button" class="floor-level-btn ${isActive ? 'active' : ''}" data-scene="${lvl.id}" title="${lvl.title}">
-          <span>${lvl.label}</span>
-        </button>
-      `;
-    }).join('');
-  }
-}
-
-/**
  * Update Google Maps mobile place sheet with current scene details
  */
 function updateMobilePlaceSheet(viewpoint) {
@@ -1521,9 +1472,8 @@ export function loadScene(sceneId, arrivalHeading = null) {
     mobileSceneSub.textContent = `${floorInfo} • Search 135+ views`;
   }
 
-  // Update Google Maps mobile floor selector and bottom sheet
+  // Update Google Maps mobile bottom sheet
   updateMobilePlaceSheet(targetViewpoint);
-  renderMobileFloorPicker();
 
   // Update breadcrumb
   const breadcrumbContainer = document.getElementById('breadcrumb-trail');
@@ -2234,14 +2184,6 @@ function setupEventListeners() {
   document.getElementById('btn-help-book')?.addEventListener('click', () => {
     closeModal('modal-help');
     showModal('modal-booking');
-  });
-
-  // Mobile floor picker tap delegation
-  document.getElementById('mobile-floor-picker')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.floor-level-btn');
-    if (btn && btn.dataset.scene) {
-      loadScene(btn.dataset.scene);
-    }
   });
 
   // Double tap to zoom on touch screens (like Google Street View)
