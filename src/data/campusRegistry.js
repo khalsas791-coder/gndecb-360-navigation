@@ -27,7 +27,7 @@ export const CAMPUS_VIEWPOINTS = {
     hasImage: false,
     floorLabel: 'MAIN GATE',
     breadcrumb: ['Campus', 'Entrances', 'College Main Gate'],
-    minimapPos: { top: '90%', left: '20%' },
+    minimapPos: { top: '21%', left: '24%' },
     connections: {
       forward: 'campus_main_block',
       right: 'campus_second_gate'
@@ -71,7 +71,7 @@ export const CAMPUS_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'GATE 2',
     breadcrumb: ['Campus', 'Entrances', 'College 2nd Gate'],
-    minimapPos: { top: '85%', left: '75%' },
+    minimapPos: { top: '21%', left: '24%' },
     connections: {
       forward: 'campus_main_gate',
       back: 'campus_ground'
@@ -116,7 +116,7 @@ export const CAMPUS_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'MAIN BLK',
     breadcrumb: ['Campus', 'Academics', 'Main Block'],
-    minimapPos: { top: '50%', left: '50%' },
+    minimapPos: { top: '38%', left: '32%' },
     connections: {
       back: 'campus_main_gate',
       left: 'campus_canteen',
@@ -171,7 +171,7 @@ export const CAMPUS_VIEWPOINTS = {
     hasImage: false,
     floorLabel: 'CANTEEN',
     breadcrumb: ['Campus', 'Student Life', 'Central Canteen'],
-    minimapPos: { top: '40%', left: '25%' },
+    minimapPos: { top: '49%', left: '44%' },
     connections: {
       back: 'campus_main_block',
       forward: 'campus_sports_room'
@@ -216,7 +216,7 @@ export const CAMPUS_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'AUDI',
     breadcrumb: ['Campus', 'Events', 'Auditorium'],
-    minimapPos: { top: '40%', left: '75%' },
+    minimapPos: { top: '48%', left: '64%' },
     connections: {
       back: 'campus_main_block',
       forward: 'campus_ground'
@@ -261,7 +261,7 @@ export const CAMPUS_VIEWPOINTS = {
     hasImage: false,
     floorLabel: 'SPORTS',
     breadcrumb: ['Campus', 'Athletics', 'Sports Room'],
-    minimapPos: { top: '25%', left: '30%' },
+    minimapPos: { top: '56%', left: '77%' },
     connections: {
       back: 'campus_canteen',
       right: 'campus_ground'
@@ -306,7 +306,7 @@ export const CAMPUS_VIEWPOINTS = {
     hasImage: false,
     floorLabel: 'GROUND',
     breadcrumb: ['Campus', 'Athletics', 'College Ground'],
-    minimapPos: { top: '20%', left: '60%' },
+    minimapPos: { top: '72%', left: '73%' },
     connections: {
       left: 'campus_sports_room',
       right: 'campus_auditorium',

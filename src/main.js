@@ -9,7 +9,6 @@ import {
   getConnectedSceneId,
   searchViewpoints
 } from './data/navigationRegistry.js';
-import { toggleAudioAmbiance, isSoundMuted } from './utils/audio.js';
 import { runFullDiagnostic } from './utils/validator.js';
 
 // ============================================================================
@@ -36,16 +35,12 @@ let zoomHudTimer = null;
 
 /**
  * Compute full zoom-out vertical FOV across all devices.
- * On portrait mobile screens, computes wider vertical FOV so horizontal framing
- * stays spacious (~76°+ horizontal instead of cramped ~40°), clamped safely at 118°.
+ * On mobile viewports (width <= 768 or portrait), uses 124° full zoom-out framing.
  */
 export function getSystemZoomOutFov() {
   if (typeof window === 'undefined') return 100;
-  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-  if (aspect < 1) {
-    const targetHfovRad = THREE.MathUtils.degToRad(76);
-    const computedVfov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(targetHfovRad / 2) / aspect));
-    return Math.round(Math.min(118, Math.max(106, computedVfov)));
+  if (window.innerWidth <= 768 || window.innerHeight > window.innerWidth) {
+    return 124;
   }
   return 100;
 }
@@ -620,16 +615,6 @@ function initApp() {
           </div>
         </div>
 
-        <!-- Experience Switcher (CAMPUS vs HOSTEL) -->
-        <div class="experience-switcher">
-          <button id="tab-campus" class="exp-tab-btn campus ${currentSection === 'campus' ? 'active' : ''}" title="Explore College Campus (Main Gate, 2nd Gate, Main Block, Canteen, Audi, Sports Room, Ground)">
-            <span>🏛️ Campus 360°</span>
-          </button>
-          <button id="tab-hostel" class="exp-tab-btn hostel ${currentSection === 'hostel' ? 'active' : ''}" title="Explore Hostel (Gates, Lobby, Mess, Gym, Floors 1-5, Suite 525, Gurudwara)">
-            <span>🏠 Hostel 360°</span>
-          </button>
-        </div>
-
         <!-- Scene Selector Quick Bar (Section-specific) -->
         <nav class="scene-switcher" id="scene-switcher-nav"></nav>
 
@@ -646,11 +631,6 @@ function initApp() {
             <span>Search</span>
             <span class="search-kbd">⌘K</span>
           </button>
-          
-          <button id="btn-audio" class="icon-btn" title="Toggle Ambient Audio">
-            <i id="audio-icon"></i>
-            <span class="dock-tooltip">Audio Ambiance</span>
-          </button>
 
           <button id="btn-help" class="icon-btn" title="Navigation Guide & Help">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -661,10 +641,10 @@ function initApp() {
             <span>Book Visit</span>
           </button>
 
-          <!-- Mobile Quick Drawer Button -->
-          <button id="btn-mobile-drawer" class="icon-btn mobile-only-btn" title="Locations & Floors Directory" aria-label="Locations & Floors Directory">
+          <!-- Mobile Quick Places Search Button -->
+          <button id="btn-mobile-drawer" class="icon-btn mobile-only-btn" title="Browse All Campus & Hostel Places" aria-label="Browse All Campus & Hostel Places">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-            <span class="dock-tooltip">Directory & Floors</span>
+            <span class="dock-tooltip">All Places</span>
           </button>
 
           <button id="btn-mobile-more" class="icon-btn mobile-only-btn" title="Search & Guide">
@@ -674,21 +654,11 @@ function initApp() {
         </div>
       </header>
 
-      <!-- Google Maps Mobile Horizontal Action/Filter Chips (Mobile only) -->
-      <div class="mobile-chips-bar" id="mobile-chips-bar" role="toolbar" aria-label="Campus & View Controls">
-        <button type="button" class="gmap-chip exp-micro-btn ${currentSection === 'campus' ? 'active campus' : ''}" data-mode="campus">
-          <span>🏛️ Campus 360°</span>
-        </button>
-        <button type="button" class="gmap-chip exp-micro-btn ${currentSection === 'hostel' ? 'active hostel' : ''}" data-mode="hostel">
-          <span>🏠 Hostel 360°</span>
-        </button>
-        <button type="button" class="gmap-chip" id="chip-toggle-minimap" title="Toggle 2D Campus Map">
+      <!-- Google Maps Mobile Horizontal Action Chips (Mobile only) -->
+      <div class="mobile-chips-bar" id="mobile-chips-bar" role="toolbar" aria-label="View Controls">
+        <button type="button" class="gmap-chip" id="chip-toggle-minimap" title="Toggle 2D Campus Acres Map">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-          <span>Map</span>
-        </button>
-        <button type="button" class="gmap-chip" id="chip-toggle-audio" title="Toggle Ambient Sound">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-          <span>Audio</span>
+          <span>Map • 25+ Acres</span>
         </button>
         <button type="button" class="gmap-chip" id="chip-snapshot" title="Save HD 360° Snapshot">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -697,6 +667,10 @@ function initApp() {
         <button type="button" class="gmap-chip" id="chip-help" title="Navigation Guide">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <span>Guide</span>
+        </button>
+        <button type="button" class="gmap-chip book-chip" id="chip-book" title="Book Visit Appointment">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Book Visit</span>
         </button>
       </div>
 
@@ -760,12 +734,6 @@ function initApp() {
           </div>
         </div>
       </div>
-
-      <!-- Side Quick Jump Panel (Elevator / Campus Directory) -->
-      <aside class="elevator-panel" id="side-navigation-panel"></aside>
-      
-      <!-- Mobile Drawer Backdrop Overlay -->
-      <div id="mobile-drawer-backdrop" class="drawer-backdrop"></div>
 
       <!-- Bottom Dock Bar & Controls -->
       <footer class="bottom-dock">
@@ -836,61 +804,120 @@ function initApp() {
           </button>
         </div>
 
-        <!-- Interactive 2D Minimap -->
+        <!-- Interactive 2D Surveyed Campus Map (GNDEC Bidar • 25+ Acres) -->
         <div class="minimap-card" id="minimap-floating-card">
           <div class="minimap-header">
             <div class="minimap-title-wrap">
               <span class="minimap-radar-dot"></span>
-              <span id="minimap-section-tag">Campus Layout</span>
+              <span id="minimap-section-tag">GNDEC Map</span>
             </div>
-            <span id="minimap-level">GATE 2</span>
+            <div class="minimap-header-right">
+              <span id="minimap-level">GATE 2</span>
+              <button type="button" id="btn-minimap-expand" class="minimap-expand-btn" title="Expand Campus Acres Map" aria-label="Expand Campus Map">⤢</button>
+            </div>
           </div>
           <div class="minimap-body">
             <svg class="minimap-svg" viewBox="0 0 100 100" id="minimap-svg-canvas">
               <defs>
+                <linearGradient id="campus-acre-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(16, 185, 129, 0.16)" />
+                  <stop offset="55%" stop-color="rgba(6, 182, 212, 0.10)" />
+                  <stop offset="100%" stop-color="rgba(16, 185, 129, 0.18)" />
+                </linearGradient>
                 <linearGradient id="route-blue-grad" x1="0%" y1="100%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#00f0ff" />
                   <stop offset="50%" stop-color="#2563eb" />
                   <stop offset="100%" stop-color="#38bdf8" />
                 </linearGradient>
               </defs>
-              <rect x="4" y="4" width="92" height="92" rx="6" fill="rgba(8, 14, 28, 0.75)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
-              <path d="M 4,32 L 96,32 M 4,68 L 96,68 M 32,4 L 32,96 M 68,4 L 68,96" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" stroke-dasharray="2,2" />
-              
-              <!-- Campus landmarks -->
-              <rect x="8" y="8" width="22" height="16" rx="2" fill="rgba(0, 240, 255, 0.08)" stroke="rgba(0, 240, 255, 0.25)" stroke-width="0.8" />
-              <text x="19" y="18" fill="rgba(255,255,255,0.4)" font-size="3.5" font-weight="600" text-anchor="middle">GATE 1</text>
-              
-              <rect x="70" y="8" width="22" height="20" rx="2" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(255, 255, 255, 0.15)" stroke-width="0.8" />
-              <text x="81" y="19" fill="rgba(255,255,255,0.4)" font-size="3.5" font-weight="600" text-anchor="middle">MAIN BLOCK</text>
-              
-              <rect x="8" y="70" width="22" height="20" rx="2" fill="rgba(0, 240, 255, 0.15)" stroke="rgba(0, 240, 255, 0.4)" stroke-width="0.8" />
-              <text x="19" y="81" fill="rgba(0, 240, 255, 0.9)" font-size="3.5" font-weight="bold" text-anchor="middle">GATE 2</text>
-              
-              <rect x="68" y="68" width="24" height="22" rx="2" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(255, 255, 255, 0.15)" stroke-width="0.8" />
-              <text x="80" y="80" fill="rgba(255,255,255,0.4)" font-size="3.5" font-weight="600" text-anchor="middle">HOSTEL</text>
-              
-              <circle cx="50" cy="50" r="13" fill="rgba(37, 99, 235, 0.08)" stroke="rgba(37, 99, 235, 0.2)" stroke-width="0.8" />
-              <text x="50" y="51" fill="rgba(255,255,255,0.35)" font-size="3.2" text-anchor="middle">AVENUE</text>
+              <rect x="0" y="0" width="100" height="100" rx="6" fill="rgba(6, 12, 24, 0.92)" />
+              <path d="M 0,25 L 100,25 M 0,50 L 100,50 M 0,75 L 100,75 M 25,0 L 25,100 M 50,0 L 50,100 M 75,0 L 75,100" stroke="rgba(255,255,255,0.05)" stroke-width="0.5" stroke-dasharray="1.5,1.5" />
 
-              <!-- Route Path: Blue Glowing Path -->
-              <path id="minimap-route-glow" d="M 19,80 L 28,76 L 38,68 L 48,52 L 54,42 L 62,32 L 75,20 L 81,18" fill="none" stroke="rgba(0, 240, 255, 0.45)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path id="minimap-route-line" d="M 19,80 L 28,76 L 38,68 L 48,52 L 54,42 L 62,32 L 75,20 L 81,18" fill="none" stroke="url(#route-blue-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              
-              <!-- Waypoints on the blue route line -->
-              <circle cx="19" cy="80" r="2.2" fill="#00f0ff" stroke="#ffffff" stroke-width="0.8" />
-              <circle cx="28" cy="76" r="1.5" fill="#38bdf8" />
-              <circle cx="38" cy="68" r="1.5" fill="#38bdf8" />
-              <circle cx="48" cy="52" r="1.5" fill="#38bdf8" />
-              <circle cx="54" cy="42" r="1.5" fill="#38bdf8" />
-              <circle cx="62" cy="32" r="1.5" fill="#38bdf8" />
-              <circle cx="75" cy="20" r="1.5" fill="#38bdf8" />
-              <circle cx="81" cy="18" r="2.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" />
+              <!-- Mailoor Road along West Boundary -->
+              <path d="M 2,75 L 15,43 L 23,20 L 30,2" fill="none" stroke="rgba(148, 163, 184, 0.35)" stroke-width="2.4" stroke-linecap="round" />
+              <text transform="translate(11, 46) rotate(-67)" fill="rgba(148, 163, 184, 0.72)" font-size="2.7" font-weight="700" text-anchor="middle" letter-spacing="0.3">MAILOOR RD</text>
+
+              <!-- Exact Surveyed GNDEC Bidar Campus Boundary Polygon (OSM Way 96190474: 366m x 462m) -->
+              <polygon
+                points="65.7,94.0 83.1,79.4 84.9,52.9 69.8,51.6 71.3,23.7 59.8,23.1 46.1,15.4 30.2,6.0 23.9,24.2 15.1,46.7 31.1,52.8 30.6,55.8 32.6,57.9 37.3,62.8 42.4,68.1 51.2,77.2 57.4,83.6"
+                fill="url(#campus-acre-fill)"
+                stroke="rgba(0, 240, 255, 0.65)"
+                stroke-width="1.15"
+                stroke-linejoin="round"
+              />
+
+              <!-- Campus Internal Roads (OSM Service Roads) -->
+              <path d="M 24.3,21.1 L 42.1,27.9 L 56.5,30.6 L 60.5,31.5 L 67.9,32.0" fill="none" stroke="rgba(255, 255, 255, 0.24)" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M 60.5,31.5 L 59.6,44.3 L 57.5,46.6 L 56.1,52.4 L 54.4,56.1 L 51.1,55.6 L 29.8,51.4" fill="none" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 59.6,44.3 L 70.3,50.9 L 84.9,52.9" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.9" stroke-linecap="round" />
+
+              <!-- Parking Sheds & Campus 2nd Gate (North-West) -->
+              <rect x="28.5" y="10.5" width="9.5" height="6.2" rx="1" transform="rotate(18 33 13)" fill="rgba(56, 189, 248, 0.16)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="0.6" />
+              <text x="33.5" y="14.5" fill="rgba(186, 230, 253, 0.8)" font-size="2.3" font-weight="700" text-anchor="middle">PARKING</text>
+              <circle cx="24.3" cy="21.1" r="1.8" fill="rgba(0, 240, 255, 0.35)" stroke="#00f0ff" stroke-width="0.6" />
+              <text x="27.2" y="20.4" fill="rgba(0, 240, 255, 0.95)" font-size="2.6" font-weight="800" text-anchor="start">2ND GATE</text>
+
+              <!-- Main Academic Block (West Courtyard Complex) -->
+              <g transform="translate(31.5, 38) rotate(-17)">
+                <rect x="-9.5" y="-8.5" width="19" height="17" rx="1.4" fill="rgba(248, 250, 252, 0.15)" stroke="rgba(248, 250, 252, 0.55)" stroke-width="0.7" />
+                <rect x="-3.5" y="-3" width="7" height="6" rx="0.6" fill="rgba(6, 12, 24, 0.75)" stroke="rgba(0, 240, 255, 0.3)" stroke-width="0.4" />
+              </g>
+              <text x="31.5" y="38.8" fill="rgba(255, 255, 255, 0.88)" font-size="2.6" font-weight="700" text-anchor="middle">MAIN BLK</text>
+
+              <!-- Central Fountain Garden -->
+              <rect x="48.5" y="31.5" width="9.5" height="11.5" rx="1.5" fill="rgba(16, 185, 129, 0.25)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="0.55" />
+              <circle cx="53.2" cy="36.2" r="1.4" fill="rgba(56, 189, 248, 0.6)" />
+              <text x="53.2" y="41.4" fill="rgba(167, 243, 208, 0.9)" font-size="2.0" font-weight="700" text-anchor="middle">GARDEN</text>
+
+              <!-- 1st Year Block & Central Library -->
+              <rect x="43" y="45.5" width="12" height="5.5" rx="1" fill="rgba(168, 85, 247, 0.16)" stroke="rgba(192, 132, 252, 0.45)" stroke-width="0.55" />
+              <text x="49" y="49.1" fill="rgba(233, 213, 255, 0.85)" font-size="2.2" font-weight="700" text-anchor="middle">LIB / 1YR</text>
+
+              <!-- Mechanical & Civil Workshops (North-East Blue Sheds) -->
+              <rect x="61.5" y="25" width="7.8" height="17" rx="1.2" transform="rotate(8 65 33)" fill="rgba(59, 130, 246, 0.22)" stroke="rgba(96, 165, 250, 0.55)" stroke-width="0.6" />
+              <text x="65.4" y="34.2" fill="rgba(191, 219, 254, 0.9)" font-size="2.3" font-weight="700" text-anchor="middle">MECH</text>
+
+              <!-- University Auditorium -->
+              <rect x="60.5" y="45" width="8.5" height="6.2" rx="1" fill="rgba(245, 158, 11, 0.20)" stroke="rgba(251, 191, 36, 0.55)" stroke-width="0.6" />
+              <text x="64.8" y="48.9" fill="rgba(253, 230, 138, 0.9)" font-size="2.2" font-weight="700" text-anchor="middle">AUDI</text>
+
+              <!-- Hostel Complex (5-Story Courtyard + Mess + Gym + Gurudwara) -->
+              <g transform="translate(53, 64.5)">
+                <rect x="-6.5" y="-7.5" width="13" height="15" rx="1.2" fill="rgba(0, 240, 255, 0.14)" stroke="rgba(0, 240, 255, 0.6)" stroke-width="0.65" />
+                <rect x="-2.4" y="-2.8" width="4.8" height="5.6" rx="0.5" fill="rgba(6, 12, 24, 0.75)" />
+              </g>
+              <text x="53" y="65.3" fill="rgba(165, 243, 252, 0.95)" font-size="2.3" font-weight="800" text-anchor="middle">HOSTEL</text>
+
+              <!-- College Ground (400m Oval Track) & Guru Bhavan -->
+              <ellipse cx="72.8" cy="72.5" rx="10.2" ry="15.2" transform="rotate(14 72.8 72.5)" fill="rgba(180, 83, 9, 0.28)" stroke="rgba(251, 146, 60, 0.65)" stroke-width="0.9" />
+              <ellipse cx="72.8" cy="72.5" rx="7.2" ry="12.0" transform="rotate(14 72.8 72.5)" fill="rgba(16, 185, 129, 0.16)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="0.4" stroke-dasharray="1.2,1.2" />
+              <text x="72.5" y="73.2" fill="rgba(254, 215, 170, 0.92)" font-size="2.4" font-weight="700" text-anchor="middle">GROUND</text>
+              <rect x="79.5" y="74.5" width="3.5" height="6.5" rx="0.6" transform="rotate(28 81 77)" fill="rgba(56, 189, 248, 0.25)" stroke="rgba(56, 189, 248, 0.6)" stroke-width="0.5" />
+
+              <!-- Route Path along Campus Avenue -->
+              <path id="minimap-route-glow" d="M 24.3,21.1 L 42.1,27.9 L 56.5,30.6 L 53.2,37.2 L 34,39" fill="none" stroke="rgba(0, 240, 255, 0.18)" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="minimap-route-line" d="M 24.3,21.1 L 42.1,27.9 L 56.5,30.6 L 53.2,37.2 L 34,39" fill="none" stroke="url(#route-blue-grad)" stroke-width="0.9" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Compass North Marker & Scale Bar (19 units = 100m exact scale) -->
+              <g transform="translate(91, 9)">
+                <circle cx="0" cy="0" r="5" fill="rgba(15, 23, 42, 0.8)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5" />
+                <text x="0" y="1.4" fill="#38bdf8" font-size="4.2" font-weight="800" text-anchor="middle">N</text>
+              </g>
+              <g transform="translate(5, 93)">
+                <line x1="0" y1="0" x2="19" y2="0" stroke="rgba(255,255,255,0.75)" stroke-width="0.9" />
+                <line x1="0" y1="-1.5" x2="0" y2="1.2" stroke="rgba(255,255,255,0.75)" stroke-width="0.8" />
+                <line x1="19" y1="-1.5" x2="19" y2="1.2" stroke="rgba(255,255,255,0.75)" stroke-width="0.8" />
+                <text x="9.5" y="-2.2" fill="rgba(226,232,240,0.85)" font-size="2.9" font-weight="700" text-anchor="middle">100 m</text>
+              </g>
             </svg>
             <div id="minimap-cone" class="minimap-cone"></div>
             <div id="minimap-pin" class="minimap-pin">
               <span class="minimap-pin-pulse"></span>
             </div>
+          </div>
+          <div class="minimap-acres-footer" id="minimap-acres-footer">
+            <span class="acres-main">25+ Acres Campus</span>
+            <span class="acres-sub">Mapped: 21.55 Ac (8.72 Ha) • 366×462m</span>
           </div>
         </div>
       </footer>
@@ -1011,8 +1038,8 @@ function initApp() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
             </div>
             <div class="feature-info">
-              <h4>Dual Experiences</h4>
-              <p>Switch smoothly between Campus 360° and Hostel 360° using the top navigation tabs.</p>
+              <h4>Unified 360° Campus</h4>
+              <p>Explore academic blocks, labs, library, auditorium, grounds, and 5-floor hostel wings seamlessly in one connected virtual tour.</p>
             </div>
           </div>
           <div class="feature-item">
@@ -1044,9 +1071,15 @@ function initApp() {
           </div>
         </div>
 
-        <button class="btn-primary" data-close="modal-help" style="width:100%; justify-content:center;">
-          <span>Got it, Start Exploring!</span>
-        </button>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" id="btn-help-book" class="btn-search" style="flex:1; min-width:160px; justify-content:center; padding:0.7rem 1rem; border-color:rgba(0,240,255,0.4); color:#ffffff;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Book Visit Appointment</span>
+          </button>
+          <button class="btn-primary" data-close="modal-help" style="flex:1; min-width:160px; justify-content:center;">
+            <span>Got it, Start Exploring!</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1055,9 +1088,7 @@ function initApp() {
     </div> <!-- Close #tour-viewer -->
   `;
 
-  updateAudioIcon();
   renderSceneQuickBar();
-  renderSidePanel();
   initThreeViewer();
   setupEventListeners();
   setupPortalEventListeners();
@@ -1220,21 +1251,13 @@ function setExperienceSection(section) {
 
   currentSection = section;
 
-  // Update tabs UI
-  document.getElementById('tab-campus')?.classList.toggle('active', section === 'campus');
-  document.getElementById('tab-hostel')?.classList.toggle('active', section === 'hostel');
-  document.querySelectorAll('.exp-micro-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.mode === section);
-  });
-
   // Update brand header
   const appMainTitle = document.getElementById('app-main-title');
   if (appMainTitle) {
-    appMainTitle.textContent = section === 'campus' ? 'GNDECB CAMPUS 360°' : 'GNDECB HOSTEL 360°';
+    appMainTitle.textContent = section === 'campus' ? 'GNDECB CAMPUS 360°' : 'GNDECB 360° TOUR';
   }
 
   renderSceneQuickBar();
-  renderSidePanel();
 
   // Load appropriate scene for this section
   const targetScene = section === 'campus' ? lastVisitedCampusScene : lastVisitedHostelScene;
@@ -1255,147 +1278,6 @@ function renderSceneQuickBar() {
       <span>${vp.name}</span>
     </button>
   `).join('');
-}
-
-/**
- * Render right-hand elevator / navigation panel based on active section
- */
-function renderSidePanel() {
-  const container = document.getElementById('side-navigation-panel');
-  if (!container) return;
-
-  const mobileTopbar = `
-    <div class="mobile-drawer-topbar">
-      <div class="mobile-drawer-title-group">
-        <span class="mobile-drawer-title">${currentSection === 'campus' ? '🏛️ Campus Locations' : '🏠 Locations & Floors'}</span>
-        <span class="mobile-drawer-sub">Tap any destination to jump in 360°</span>
-      </div>
-      <button type="button" class="mobile-drawer-close" data-action="close-drawer" aria-label="Close Directory">&times;</button>
-    </div>
-  `;
-
-  if (currentSection === 'hostel') {
-    container.innerHTML = mobileTopbar + `
-      <div class="elevator-header">Gates & Perimeter</div>
-      <button class="elevator-btn ${['way_to_canteen', 'canteen', 'way_to_main_campus', 'way_to_main_campus_2', 'main_campus_lane'].includes(currentSceneId) ? 'active' : ''}" data-scene="canteen">
-        CAN<span class="elevator-tooltip">Old Canteen & Main Campus Lane</span>
-      </button>
-      <button class="elevator-btn ${['way_to_first_year_block', 'way_to_first_year_block_2', 'new_canteen', 'way_to_hod_office', 'hod_office_room', 'first_year_ladies_staff', 'first_year_1st_floor', 'first_year_2nd_floor', 'first_year_gents_staff_room', 'chemistry_lab', 'physics_lab', 'python_lab'].includes(currentSceneId) ? 'active' : ''}" data-scene="way_to_first_year_block">
-        1YR<span class="elevator-tooltip">1st Year Block & New Canteen</span>
-      </button>
-      <button class="elevator-btn ${['main_block_0', 'way_to_cse_lab', 'cse_lab_2', 'way_to_cse_hod_office', 'way_to_cse_hod_office_2', 'cse_hod_office', 'cse_lab', 'way_to_student_section_main_block', 'way_to_admin_block_1', 'way_to_admin_block_2', 'way_to_main_block_1', 'way_to_main_block_2', 'way_to_main_block_3', 'way_to_main_block_4', 'mb_1f_right', 'mb_1f_eee_rd', 'mb_1f_way_to_eee_hod_1', 'mb_1f_way_to_eee_hod_2', 'mb_1f_way_to_eee_hod_3', 'mb_1f_eee_staff', 'eee_hod_office', 'microcontroller_lab', 'analog_electronic_lab', 'mb_1f_mba_block', 'mb_1f_mba_hod_staff', 'mb_1f_way_to_eee_from_mba', 'mb_2f_left', 'mb_2f_left_corridor', 'mb_2f_mba_hod', 'mb_2f_mba_staff', 'mb_2f_right', 'mb_2f_ece_hod', 'mb_2f_embedded_lab', 'mb_2f_embedded_system_lab', 'mb_2f_way_to_ece_lab', 'mb_2f_ece_lab_left', 'mb_2f_ece_lab_1', 'mb_2f_ece_lab_2', 'mb_2f_ece_staff_1', 'mb_2f_ece_staff_2', 'mb_3f_left', 'mb_3f_hod', 'mb_3f_ise_hod', 'mb_3f_ise_staff', 'mb_3f_way_to_aiml_hod', 'mb_3f_aiml_hod', 'mb_3f_aiml_staff', 'mb_3f_way_to_cse_aiml', 'mb_3f_cse_aiml_hod', 'mb_3f_cse_aiml_staff'].includes(currentSceneId) ? 'active' : ''}" data-scene="main_block_0">
-        MB<span class="elevator-tooltip">Main Academic & Admin Block</span>
-      </button>
-      <button class="elevator-btn ${['way_to_central_library', 'move_to_library', 'first_floor_library', 'second_floor_library'].includes(currentSceneId) ? 'active' : ''}" data-scene="way_to_central_library">
-        LIB<span class="elevator-tooltip">Central Library & Reading Halls</span>
-      </button>
-      <button class="elevator-btn ${['way_to_2nd_gate', 'way_to_2nd_gate_2', 'campus_2nd_gate', 'campus_parking'].includes(currentSceneId) ? 'active' : ''}" data-scene="campus_2nd_gate">
-        CG2<span class="elevator-tooltip">Campus 2nd Gate, Avenue & Parking</span>
-      </button>
-      <button class="elevator-btn ${['way_to_mechanical', 'mechanical_branch', 'mechanical_engineering_branch', 'civil_lab', 'way_to_civil_block', 'civil_staff_room', 'mechanical_block', 'mechanical_staff_room', 'cad_lab', 'mechanical_hod_office', 'civil_hod_office', 'mechanical_machine_shop', 'mechanical_mmt_lab', 'civil_computer_lab'].includes(currentSceneId) ? 'active' : ''}" data-scene="mechanical_branch">
-        MECH<span class="elevator-tooltip">Mechanical Branch & Approach</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'gate0' ? 'active' : ''}" data-scene="gate0">
-        G0<span class="elevator-tooltip">Hostel Gate 0</span>
-      </button>
-      <button class="elevator-btn ${['way_to_auditorium', 'way_to_auditorium_2', 'way_to_auditorium_3', 'main_auditorium'].includes(currentSceneId) ? 'active' : ''}" data-scene="main_auditorium">
-        AUD<span class="elevator-tooltip">Main Auditorium & Approach</span>
-      </button>
-      <button class="elevator-btn ${['way_to_ground', 'college_ground', 'sports_room', 'guru_bhavan_beside'].includes(currentSceneId) ? 'active' : ''}" data-scene="college_ground">
-        GRD<span class="elevator-tooltip">College Ground, Sports Room & Guru Bhavan</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'gate1' ? 'active' : ''}" data-scene="gate1">
-        G1<span class="elevator-tooltip">Hostel Gate 1</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'gate2' ? 'active' : ''}" data-scene="gate2">
-        G2<span class="elevator-tooltip">Hostel Gate 2</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'outer_gym' ? 'active' : ''}" data-scene="outer_gym">
-        GYM<span class="elevator-tooltip">Outer Open Gym</span>
-      </button>
-      
-      <div class="elevator-header" style="margin-top:0.4rem;">Ground</div>
-      <button class="elevator-btn ${currentSceneId === 'exterior' ? 'active' : ''}" data-scene="exterior">
-        EXT<span class="elevator-tooltip">Main Courtyard</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'lobby' ? 'active' : ''}" data-scene="lobby">
-        G<span class="elevator-tooltip">Ground Lobby</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'mess' ? 'active' : ''}" data-scene="mess">
-        M<span class="elevator-tooltip">Hostel Mess</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'mess2' ? 'active' : ''}" data-scene="mess2">
-        M2<span class="elevator-tooltip">Mess Veranda</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'way_to_gym' ? 'active' : ''}" data-scene="way_to_gym">
-        WG<span class="elevator-tooltip">Way to Main Gym</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'main_gym' ? 'active' : ''}" data-scene="main_gym">
-        MG<span class="elevator-tooltip">Main Gym</span>
-      </button>
-      
-      <div class="elevator-header" style="margin-top:0.4rem;">Floors</div>
-      <button class="elevator-btn ${currentSceneId === 'floor1' ? 'active' : ''}" data-scene="floor1">
-        F1<span class="elevator-tooltip">Floor 1 Corridor</span>
-      </button>
-      <button class="elevator-btn ${['floor2', 'f2_entrance'].includes(currentSceneId) ? 'active' : ''}" data-scene="floor2">
-        F2<span class="elevator-tooltip">Floor 2 Entrance</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'f2_corridor1' ? 'active' : ''}" data-scene="f2_corridor1">
-        2C1<span class="elevator-tooltip">Floor 2 - Corridor 1</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'f2_corridor2' ? 'active' : ''}" data-scene="f2_corridor2">
-        2C2<span class="elevator-tooltip">Floor 2 - Corridor 2 (R211-212)</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'floor3' ? 'active' : ''}" data-scene="floor3">
-        F3<span class="elevator-tooltip">Floor 3 Corridor</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'floor4' ? 'active' : ''}" data-scene="floor4">
-        F4<span class="elevator-tooltip">Floor 4 Corridor</span>
-      </button>
-      <button class="elevator-btn ${['f5_entrance', 'f5_corridor1', 'f5_corridor2', 'f5_corridor3'].includes(currentSceneId) ? 'active' : ''}" data-scene="f5_entrance">
-        F5<span class="elevator-tooltip">Floor 5 Entrance</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'f5_corridor7' ? 'active' : ''}" data-scene="f5_corridor7">
-        C7<span class="elevator-tooltip">Corridor 7 (Prayer Way)</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'f5_corridor8' ? 'active' : ''}" data-scene="f5_corridor8">
-        C8<span class="elevator-tooltip">Corridor 8</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'f5_gurudwara' ? 'active' : ''}" data-scene="f5_gurudwara">
-        GURU<span class="elevator-tooltip">Gurudwara Sahib</span>
-      </button>
-      <button class="elevator-btn ${currentSceneId === 'room_525' ? 'active' : ''}" data-scene="room_525">
-        525<span class="elevator-tooltip">Room 525 Deluxe Suite</span>
-      </button>
-    `;
-  } else {
-    // Campus Directory Panel
-    container.innerHTML = mobileTopbar + `
-      <div class="elevator-header">Campus</div>
-      <button class="elevator-btn campus-btn ${currentSceneId === 'campus_main_gate' ? 'active' : ''}" data-scene="campus_main_gate">
-        MG<span class="elevator-tooltip">College Main Gate</span>
-      </button>
-      <button class="elevator-btn campus-btn ${currentSceneId === 'campus_second_gate' ? 'active' : ''}" data-scene="campus_second_gate">
-        2G<span class="elevator-tooltip">College 2nd Gate</span>
-      </button>
-      <button class="elevator-btn campus-btn ${currentSceneId === 'campus_main_block' ? 'active' : ''}" data-scene="campus_main_block">
-        MB<span class="elevator-tooltip">Main Academic Block</span>
-      </button>
-      <button class="elevator-btn campus-btn ${currentSceneId === 'campus_canteen' ? 'active' : ''}" data-scene="campus_canteen">
-        CAN<span class="elevator-tooltip">Central Canteen</span>
-      </button>
-      <button class="elevator-btn campus-btn ${currentSceneId === 'campus_auditorium' ? 'active' : ''}" data-scene="campus_auditorium">
-        AUD<span class="elevator-tooltip">University Auditorium</span>
-      </button>
-      <button class="elevator-btn campus-btn ${currentSceneId === 'campus_sports_room' ? 'active' : ''}" data-scene="campus_sports_room">
-        SPT<span class="elevator-tooltip">Campus Sports Room</span>
-      </button>
-      <button class="elevator-btn campus-btn ${currentSceneId === 'campus_ground' ? 'active' : ''}" data-scene="campus_ground">
-        GRD<span class="elevator-tooltip">College Ground</span>
-      </button>
-    `;
-  }
 }
 
 /**
@@ -1615,10 +1497,7 @@ export function loadScene(sceneId, arrivalHeading = null) {
   // Ensure section aligns
   if (targetViewpoint.section !== currentSection) {
     currentSection = targetViewpoint.section;
-    document.getElementById('tab-campus')?.classList.toggle('active', currentSection === 'campus');
-    document.getElementById('tab-hostel')?.classList.toggle('active', currentSection === 'hostel');
     renderSceneQuickBar();
-    renderSidePanel();
   }
 
   currentSceneId = sceneId;
@@ -1655,11 +1534,10 @@ export function loadScene(sceneId, arrivalHeading = null) {
     `).join('');
   }
 
-  // Update active state on quick bar and side panel
+  // Update active state on quick bar
   document.querySelectorAll('.scene-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.scene === sceneId);
   });
-  renderSidePanel();
 
   // Update Directional D-Pad controls
   updateDPadControls(targetViewpoint);
@@ -2112,27 +1990,13 @@ function updateMinimapPin() {
     levelText.textContent = viewpoint.floorLabel || currentSceneId.toUpperCase();
   }
   if (sectionTag) {
-    sectionTag.textContent = currentSection === 'campus' ? 'Campus Layout' : 'Hostel Layout';
+    sectionTag.textContent = 'GNDEC Map';
   }
 }
 
 // ============================================================================
-// AUDIO, SNAPSHOT, SEARCH & MODAL HELPERS
+// SNAPSHOT, SEARCH & MODAL HELPERS
 // ============================================================================
-function updateAudioIcon() {
-  const muted = isSoundMuted();
-  const container = document.getElementById('audio-icon');
-  if (container) {
-    container.innerHTML = muted
-      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
-      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
-  }
-  const chipAudio = document.getElementById('chip-toggle-audio');
-  if (chipAudio) {
-    chipAudio.classList.toggle('active', !muted);
-  }
-}
-
 function captureSnapshot() {
   try {
     renderer.render(scene, camera);
@@ -2196,12 +2060,11 @@ function handleSearchInput(query) {
   const resultsContainer = document.getElementById('search-results-container');
   if (!resultsContainer) return;
 
-  if (!query.trim()) {
-    resultsContainer.innerHTML = '<p style="color:var(--text-dim); text-align:center; padding:1.5rem;">Start typing to search campus landmarks and hostel suites...</p>';
-    return;
-  }
+  const trimmed = query.trim();
+  const matches = trimmed
+    ? searchViewpoints(trimmed)
+    : Object.values(getSectionViewpoints('hostel'));
 
-  const matches = searchViewpoints(query);
   if (matches.length === 0) {
     resultsContainer.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:1.5rem;">No locations found matching "${query}"</p>`;
     return;
@@ -2214,7 +2077,7 @@ function handleSearchInput(query) {
         <p>${item.subtitle || item.category || ''}</p>
       </div>
       <span class="search-section-badge ${item.section}">
-        ${item.section === 'campus' ? '🏛️ Campus' : '🏠 Hostel'}
+        ${item.floorLabel || item.category || '360° View'}
       </span>
     </div>
   `).join('');
@@ -2224,13 +2087,6 @@ function handleSearchInput(query) {
 // EVENT LISTENERS & KEYBOARD SHORTCUTS
 // ============================================================================
 function setupEventListeners() {
-  // Experience Switcher Tabs
-  document.getElementById('tab-campus')?.addEventListener('click', () => setExperienceSection('campus'));
-  document.getElementById('tab-hostel')?.addEventListener('click', () => setExperienceSection('hostel'));
-
-  // Brand Logo Click opens Welcome Modal
-  document.getElementById('btn-brand-home')?.addEventListener('click', () => showModal('modal-welcome'));
-
   // Welcome modal choices
   document.getElementById('btn-choose-campus')?.addEventListener('click', () => {
     closeModal('modal-welcome');
@@ -2254,7 +2110,7 @@ function setupEventListeners() {
     }
   });
 
-  // Scene click delegation (Quick bar, Elevator panel, Search items)
+  // Scene click delegation (Quick bar, Search items)
   document.addEventListener('click', (e) => {
     const sceneBtn = e.target.closest('[data-scene]');
     if (sceneBtn && sceneBtn.dataset.scene) {
@@ -2270,26 +2126,8 @@ function setupEventListeners() {
       if (e.target.closest('#modal-search')) {
         closeModal('modal-search');
       }
-      closeMobileDrawer();
     }
   });
-
-  // Mobile Drawer Toggle & Backdrop Controls
-  const mobileDrawer = document.getElementById('side-navigation-panel');
-  const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
-
-  const closeMobileDrawer = () => {
-    mobileDrawer?.classList.remove('mobile-open');
-    mobileBackdrop?.classList.remove('active');
-  };
-
-  document.getElementById('btn-mobile-drawer')?.addEventListener('click', () => {
-    const willOpen = !mobileDrawer?.classList.contains('mobile-open');
-    mobileDrawer?.classList.toggle('mobile-open', willOpen);
-    mobileBackdrop?.classList.toggle('active', willOpen);
-  });
-
-  mobileBackdrop?.addEventListener('click', closeMobileDrawer);
 
   document.getElementById('btn-mobile-more')?.addEventListener('click', () => {
     showModal('modal-help');
@@ -2353,29 +2191,12 @@ function setupEventListeners() {
   document.getElementById('btn-search-trigger')?.addEventListener('click', openSearchModal);
   document.getElementById('header-search-capsule')?.addEventListener('click', openSearchModal);
   document.getElementById('sheet-btn-search')?.addEventListener('click', openSearchModal);
+  document.getElementById('btn-mobile-drawer')?.addEventListener('click', openSearchModal);
+  document.getElementById('sheet-btn-explore')?.addEventListener('click', openSearchModal);
+  document.getElementById('place-sheet-info')?.addEventListener('click', openSearchModal);
 
   document.getElementById('global-search-input')?.addEventListener('input', (e) => {
     handleSearchInput(e.target.value);
-  });
-
-  // Mobile Drawer Close Button inside Directory Sheet
-  mobileDrawer?.addEventListener('click', (e) => {
-    if (e.target.closest('[data-action="close-drawer"]')) {
-      closeMobileDrawer();
-    }
-  });
-
-  // Mobile Bottom Place Sheet actions
-  document.getElementById('sheet-btn-explore')?.addEventListener('click', () => {
-    const willOpen = !mobileDrawer?.classList.contains('mobile-open');
-    mobileDrawer?.classList.toggle('mobile-open', willOpen);
-    mobileBackdrop?.classList.toggle('active', willOpen);
-  });
-
-  document.getElementById('place-sheet-info')?.addEventListener('click', () => {
-    const willOpen = !mobileDrawer?.classList.contains('mobile-open');
-    mobileDrawer?.classList.toggle('mobile-open', willOpen);
-    mobileBackdrop?.classList.toggle('active', willOpen);
   });
 
   // Google Maps Style Recenter, Full View & True North animation
@@ -2388,33 +2209,32 @@ function setupEventListeners() {
     resetToFullView();
   });
 
-  // Google Maps horizontal filter chips (Campus/Hostel switch, Minimap, Audio, Snap, Guide)
-  document.querySelectorAll('.exp-micro-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const mode = e.currentTarget.dataset.mode;
-      if (mode && mode !== currentSection) {
-        setExperienceSection(mode);
-      }
-    });
-  });
-
   document.getElementById('chip-toggle-minimap')?.addEventListener('click', (e) => {
     const minimap = document.getElementById('minimap-floating-card');
     if (minimap) {
       const shown = minimap.classList.toggle('mobile-visible');
+      if (!shown) minimap.classList.remove('expanded');
       e.currentTarget.classList.toggle('active', shown);
     }
   });
 
-  document.getElementById('chip-toggle-audio')?.addEventListener('click', () => {
-    toggleAudioAmbiance((isPlaying) => {
-      showToast(isPlaying ? 'Ambient Soundscape Playing' : 'Audio Muted');
-      updateAudioIcon();
-    });
+  document.getElementById('btn-minimap-expand')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const minimap = document.getElementById('minimap-floating-card');
+    if (minimap) {
+      const isExpanded = minimap.classList.toggle('expanded');
+      e.currentTarget.textContent = isExpanded ? '✕' : '⤢';
+      e.currentTarget.title = isExpanded ? 'Collapse Campus Map' : 'Expand Campus Acres Map';
+    }
   });
 
   document.getElementById('chip-snapshot')?.addEventListener('click', captureSnapshot);
   document.getElementById('chip-help')?.addEventListener('click', () => showModal('modal-help'));
+  document.getElementById('chip-book')?.addEventListener('click', () => showModal('modal-booking'));
+  document.getElementById('btn-help-book')?.addEventListener('click', () => {
+    closeModal('modal-help');
+    showModal('modal-booking');
+  });
 
   // Mobile floor picker tap delegation
   document.getElementById('mobile-floor-picker')?.addEventListener('click', (e) => {
@@ -2497,13 +2317,6 @@ function setupEventListeners() {
 
   document.getElementById('btn-snapshot')?.addEventListener('click', captureSnapshot);
 
-  document.getElementById('btn-audio')?.addEventListener('click', () => {
-    toggleAudioAmbiance((isPlaying) => {
-      showToast(isPlaying ? 'Ambient Soundscape Playing' : 'Audio Muted');
-      updateAudioIcon();
-    });
-  });
-
   document.getElementById('btn-fullscreen')?.addEventListener('click', () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen();
@@ -2556,10 +2369,6 @@ function setupEventListeners() {
     if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') targetLat -= 8;
     if (e.key === '+' || e.key === '=') setTargetFov(targetFov - 6, true);
     if (e.key === '-') setTargetFov(targetFov + 6, true);
-
-    // Number keys for section switch
-    if (e.key === '1' && !e.target.matches('input, select, textarea')) setExperienceSection('campus');
-    if (e.key === '2' && !e.target.matches('input, select, textarea')) setExperienceSection('hostel');
   });
 }
 
@@ -2582,8 +2391,9 @@ function openTourViewer(targetSceneId = null, section = null) {
   }
   tourViewer.classList.remove('hidden');
 
-  if (section && section !== currentSection) {
-    setExperienceSection(section);
+  const effectiveSection = targetSceneId ? getSectionForScene(targetSceneId) : section;
+  if (effectiveSection && effectiveSection !== currentSection) {
+    setExperienceSection(effectiveSection);
   }
   if (targetSceneId && targetSceneId !== currentSceneId) {
     loadScene(targetSceneId);

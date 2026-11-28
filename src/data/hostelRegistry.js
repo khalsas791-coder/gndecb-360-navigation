@@ -154,7 +154,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CANTEEN WAY',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Canteen'],
-    minimapPos: { top: '99%', left: '15%' },
+    minimapPos: { top: '54%', left: '45%' },
     connections: {
       forward: 'way_to_mechanical',
       left: 'canteen',
@@ -204,7 +204,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MECH WAY',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Mechanical Branch'],
-    minimapPos: { top: '99%', left: '25%' },
+    minimapPos: { top: '42%', left: '61%' },
     connections: {
       forward: 'mechanical_branch',
       left: 'canteen',
@@ -254,7 +254,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MECH BLK 1',
     breadcrumb: ['Hostel', 'Perimeter', 'Mechanical Branch 1'],
-    minimapPos: { top: '99%', left: '32%' },
+    minimapPos: { top: '38%', left: '64%' },
     connections: {
       forward: 'mechanical_engineering_branch',
       back: 'way_to_mechanical'
@@ -301,7 +301,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MECH ENG',
     breadcrumb: ['Hostel', 'Perimeter', 'Mechanical Engineering Branch'],
-    minimapPos: { top: '96%', left: '33%' },
+    minimapPos: { top: '34%', left: '65%' },
     connections: {
       back: 'mechanical_branch',
       forward: 'way_to_main_block_1',
@@ -380,7 +380,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CIVIL BLK',
     breadcrumb: ['Hostel', 'Academic', 'Way to Civil Block'],
-    minimapPos: { top: '96%', left: '34%' },
+    minimapPos: { top: '36%', left: '66%' },
     connections: {
       back: 'mechanical_engineering_branch',
       forward: 'civil_staff_room',
@@ -437,7 +437,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 90,
     floorLabel: 'CIVIL STAFF',
     breadcrumb: ['Hostel', 'Academic', 'Civil Staff Room'],
-    minimapPos: { top: '96%', left: '35%' },
+    minimapPos: { top: '36%', left: '67%' },
     connections: {
       back: 'way_to_civil_block',
       forward: 'civil_hod_office'
@@ -490,7 +490,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MECH BLK',
     breadcrumb: ['Hostel', 'Academic', 'Mechanical Block'],
-    minimapPos: { top: '94%', left: '33%' },
+    minimapPos: { top: '32%', left: '66%' },
     connections: {
       back: 'mechanical_engineering_branch',
       right: 'mechanical_staff_room',
@@ -547,7 +547,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 90,
     floorLabel: 'MECH STAFF',
     breadcrumb: ['Hostel', 'Academic', 'Mechanical Staff Room'],
-    minimapPos: { top: '94%', left: '34%' },
+    minimapPos: { top: '31%', left: '66%' },
     connections: {
       back: 'mechanical_block'
     },
@@ -582,7 +582,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 270,
     floorLabel: 'CAD LAB',
     breadcrumb: ['Hostel', 'Academic', 'CAD Lab'],
-    minimapPos: { top: '94%', left: '35%' },
+    minimapPos: { top: '30%', left: '67%' },
     connections: {
       back: 'mechanical_block',
       forward: 'mechanical_mmt_lab'
@@ -627,7 +627,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MECH HOD',
     breadcrumb: ['Hostel', 'Academic', 'Mechanical HOD Office'],
-    minimapPos: { top: '94%', left: '33%' },
+    minimapPos: { top: '32%', left: '65%' },
     connections: {
       back: 'mechanical_block'
     },
@@ -662,7 +662,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CIVIL HOD',
     breadcrumb: ['Hostel', 'Academic', 'Civil HOD Office'],
-    minimapPos: { top: '96%', left: '35%' },
+    minimapPos: { top: '37%', left: '67%' },
     connections: {
       back: 'way_to_civil_block',
       room: 'civil_staff_room'
@@ -698,7 +698,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MECH SHOP',
     breadcrumb: ['Hostel', 'Academic', 'Mechanical Machine Shop'],
-    minimapPos: { top: '96%', left: '32%' },
+    minimapPos: { top: '29%', left: '66%' },
     connections: {
       back: 'mechanical_engineering_branch'
     },
@@ -733,7 +733,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MMT LAB',
     breadcrumb: ['Hostel', 'Academic', 'Mechanical MMT Lab'],
-    minimapPos: { top: '94%', left: '36%' },
+    minimapPos: { top: '30%', left: '68%' },
     connections: {
       back: 'cad_lab'
     },
@@ -768,7 +768,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CIVIL COMP',
     breadcrumb: ['Hostel', 'Academic', 'Civil Computer Lab'],
-    minimapPos: { top: '96%', left: '33%' },
+    minimapPos: { top: '38%', left: '67%' },
     connections: {
       back: 'way_to_civil_block'
     },
@@ -803,7 +803,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CIVIL LAB',
     breadcrumb: ['Hostel', 'Academic', 'Civil Engineering Lab'],
-    minimapPos: { top: '96%', left: '32%' },
+    minimapPos: { top: '39%', left: '66%' },
     connections: {
       back: 'mechanical_engineering_branch'
     },
@@ -838,7 +838,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 170,
     floorLabel: 'STUDENT SEC',
     breadcrumb: ['Hostel', 'Campus', 'Way to Student Section & Main Block'],
-    minimapPos: { top: '88%', left: '10%' },
+    minimapPos: { top: '47%', left: '43%' },
     connections: {
       forward: 'main_campus_lane',
       left: 'way_to_main_block_1',
@@ -895,7 +895,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 175,
     floorLabel: 'CENTRAL LIB',
     breadcrumb: ['Hostel', 'Campus', 'Way to Central Library'],
-    minimapPos: { top: '88%', left: '12%' },
+    minimapPos: { top: '47%', left: '48%' },
     connections: {
       forward: 'move_to_library',
       back: 'way_to_student_section_main_block'
@@ -940,7 +940,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'LIB GROUND',
     breadcrumb: ['Hostel', 'Central Library', 'Library Foyer'],
-    minimapPos: { top: '88%', left: '13%' },
+    minimapPos: { top: '48%', left: '49%' },
     connections: {
       forward: 'first_floor_library',
       back: 'way_to_central_library'
@@ -977,7 +977,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 90,
     floorLabel: 'LIB 1F',
     breadcrumb: ['Hostel', 'Central Library', '1st Floor'],
-    minimapPos: { top: '88%', left: '14%' },
+    minimapPos: { top: '48%', left: '50%' },
     connections: {
       forward: 'second_floor_library',
       back: 'move_to_library'
@@ -1022,7 +1022,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'LIB 2F',
     breadcrumb: ['Hostel', 'Central Library', '2nd Floor'],
-    minimapPos: { top: '88%', left: '15%' },
+    minimapPos: { top: '48%', left: '51%' },
     connections: {
       back: 'first_floor_library'
     },
@@ -1056,7 +1056,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'MAIN BLK 1',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Main Block 1'],
-    minimapPos: { top: '20%', left: '75%' },
+    minimapPos: { top: '38%', left: '60%' },
     connections: {
       forward: 'way_to_main_block_2',
       left: 'mechanical_engineering_branch',
@@ -1114,7 +1114,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'MAIN BLK 2',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Main Block 2'],
-    minimapPos: { top: '32%', left: '62%' },
+    minimapPos: { top: '32%', left: '60%' },
     connections: {
       forward: 'way_to_main_block_3',
       back: 'way_to_main_block_1',
@@ -1172,7 +1172,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'MAIN BLK 3',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Main Block 3'],
-    minimapPos: { top: '42%', left: '54%' },
+    minimapPos: { top: '31%', left: '56%' },
     connections: {
       forward: 'way_to_main_block_4',
       back: 'way_to_main_block_2'
@@ -1219,7 +1219,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'MAIN BLK 4',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Main Block 4'],
-    minimapPos: { top: '52%', left: '48%' },
+    minimapPos: { top: '30%', left: '50%' },
     connections: {
       forward: 'way_to_2nd_gate',
       back: 'way_to_main_block_3',
@@ -1277,7 +1277,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: '2ND GATE 1',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Campus 2nd Gate 1'],
-    minimapPos: { top: '68%', left: '38%' },
+    minimapPos: { top: '28%', left: '42%' },
     connections: {
       forward: 'way_to_2nd_gate_2',
       back: 'way_to_main_block_4'
@@ -1324,7 +1324,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: '2ND GATE 2',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Campus 2nd Gate 2'],
-    minimapPos: { top: '76%', left: '28%' },
+    minimapPos: { top: '25%', left: '33%' },
     connections: {
       forward: 'campus_2nd_gate',
       back: 'way_to_2nd_gate'
@@ -1371,7 +1371,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CAMPUS GATE 2',
     breadcrumb: ['Hostel', 'Gates', 'Campus 2nd Gate'],
-    minimapPos: { top: '80%', left: '19%' },
+    minimapPos: { top: '21%', left: '24%' },
     connections: {
       back: 'way_to_2nd_gate_2',
       forward: 'way_to_2nd_gate_2',
@@ -1418,7 +1418,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'PARKING',
     breadcrumb: ['Hostel', 'Gates', 'Campus Parking'],
-    minimapPos: { top: '78%', left: '10%' },
+    minimapPos: { top: '14%', left: '33%' },
     connections: {
       back: 'campus_2nd_gate',
       forward: 'campus_2nd_gate'
@@ -1464,7 +1464,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'CANTEEN',
     breadcrumb: ['Hostel', 'Perimeter', 'Old Canteen'],
-    minimapPos: { top: '99%', left: '10%' },
+    minimapPos: { top: '53%', left: '40%' },
     connections: {
       forward: 'way_to_main_campus',
       back: 'way_to_canteen'
@@ -1509,7 +1509,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'CAMPUS WAY 1',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Main Campus 1'],
-    minimapPos: { top: '96%', left: '8%' },
+    minimapPos: { top: '52%', left: '36%' },
     connections: {
       forward: 'way_to_main_campus_2',
       back: 'canteen'
@@ -1553,7 +1553,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'CAMPUS WAY 2',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Main Campus 2'],
-    minimapPos: { top: '93%', left: '6%' },
+    minimapPos: { top: '51%', left: '33%' },
     connections: {
       forward: 'main_campus_lane',
       back: 'way_to_main_campus',
@@ -1607,7 +1607,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'CAMPUS LANE',
     breadcrumb: ['Hostel', 'Perimeter', 'Main Campus Lane'],
-    minimapPos: { top: '90%', left: '5%' },
+    minimapPos: { top: '47%', left: '31%' },
     connections: {
       forward: 'main_block_0',
       back: 'way_to_main_campus_2',
@@ -1672,7 +1672,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: '1ST YR WAY 1',
     breadcrumb: ['Hostel', 'Campus', 'Way to 1st Year Block'],
-    minimapPos: { top: '80%', left: '15%' },
+    minimapPos: { top: '49%', left: '39%' },
     connections: {
       forward: 'way_to_first_year_block_2',
       back: 'main_campus_lane'
@@ -1716,7 +1716,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: '1ST YR WAY 2',
     breadcrumb: ['Hostel', 'Campus', 'Way to 1st Year Block 2'],
-    minimapPos: { top: '78%', left: '18%' },
+    minimapPos: { top: '49%', left: '43%' },
     connections: {
       forward: 'way_to_first_year_block',
       right: 'new_canteen',
@@ -1762,7 +1762,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'NEW CANTEEN',
     breadcrumb: ['Hostel', 'Amenities', 'New Canteen'],
-    minimapPos: { top: '77%', left: '16%' },
+    minimapPos: { top: '50%', left: '41%' },
     connections: {
       forward: 'way_to_first_year_block_2'
     },
@@ -1796,7 +1796,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: '1ST YR GROUND',
     breadcrumb: ['Hostel', '1st Year Block', 'Ground Floor Corridor'],
-    minimapPos: { top: '75%', left: '20%' },
+    minimapPos: { top: '49%', left: '45%' },
     connections: {
       forward: 'first_year_ladies_staff',
       right: 'hod_office_room',
@@ -1880,7 +1880,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: '1ST YR HOD',
     breadcrumb: ['Hostel', '1st Year Block', 'HOD Office Room'],
-    minimapPos: { top: '75%', left: '22%' },
+    minimapPos: { top: '49%', left: '46%' },
     connections: {
       forward: 'way_to_hod_office'
     },
@@ -1914,7 +1914,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: '1ST YR LADIES',
     breadcrumb: ['Hostel', '1st Year Block', 'Ladies Staff Room'],
-    minimapPos: { top: '75%', left: '18%' },
+    minimapPos: { top: '50%', left: '44%' },
     connections: {
       forward: 'way_to_hod_office'
     },
@@ -1949,7 +1949,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: '1ST YR 1F',
     breadcrumb: ['Hostel', '1st Year Block', '1st Floor'],
-    minimapPos: { top: '73%', left: '20%' },
+    minimapPos: { top: '49%', left: '45%' },
     connections: {
       back: 'first_year_2nd_floor',
       forward: 'way_to_hod_office',
@@ -2023,7 +2023,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: '1ST YR 2F',
     breadcrumb: ['Hostel', '1st Year Block', '2nd Floor'],
-    minimapPos: { top: '71%', left: '20%' },
+    minimapPos: { top: '48%', left: '45%' },
     connections: {
       forward: 'first_year_1st_floor',
       left: 'first_year_gents_staff_room'
@@ -2067,7 +2067,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: '1ST YR GENTS',
     breadcrumb: ['Hostel', '1st Year Block', 'Gents Staff Room'],
-    minimapPos: { top: '71%', left: '22%' },
+    minimapPos: { top: '48%', left: '46%' },
     connections: {
       forward: 'first_year_2nd_floor'
     },
@@ -2102,7 +2102,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CHEM LAB',
     breadcrumb: ['Hostel', '1st Year Block', 'Chemistry Lab'],
-    minimapPos: { top: '74%', left: '19%' },
+    minimapPos: { top: '50%', left: '45%' },
     connections: {
       back: 'way_to_hod_office',
       stairs: 'first_year_1st_floor',
@@ -2148,7 +2148,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'PHYS LAB',
     breadcrumb: ['Hostel', '1st Year Block', 'Physics Lab'],
-    minimapPos: { top: '74%', left: '21%' },
+    minimapPos: { top: '50%', left: '46%' },
     connections: {
       back: 'way_to_hod_office',
       stairs: 'first_year_1st_floor',
@@ -2194,7 +2194,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'PYTHON LAB',
     breadcrumb: ['Hostel', '1st Year Block', 'Python Lab'],
-    minimapPos: { top: '73%', left: '22%' },
+    minimapPos: { top: '49%', left: '47%' },
     connections: {
       back: 'first_year_1st_floor'
     },
@@ -2229,7 +2229,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 100,
     floorLabel: 'ADMIN BLK 1',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Admin Block 1'],
-    minimapPos: { top: '85%', left: '15%' },
+    minimapPos: { top: '36%', left: '54%' },
     connections: {
       forward: 'way_to_admin_block_2',
       back: 'way_to_main_block_2'
@@ -2276,7 +2276,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 137,
     floorLabel: 'ADMIN BLK 2',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Admin Block 2'],
-    minimapPos: { top: '85%', left: '10%' },
+    minimapPos: { top: '37%', left: '47%' },
     connections: {
       forward: 'main_block_0',
       back: 'way_to_admin_block_1'
@@ -2321,7 +2321,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'MAIN BLOCK',
     breadcrumb: ['Hostel', 'Perimeter', 'Main Academic Block'],
-    minimapPos: { top: '85%', left: '5%' },
+    minimapPos: { top: '38%', left: '32%' },
     connections: {
       back: 'main_campus_lane',
       left: 'mb_1f_mba_block',
@@ -2379,7 +2379,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'CSE LAB WAY',
     breadcrumb: ['Hostel', 'Academic', 'Main Block', 'Way to CSE Lab'],
-    minimapPos: { top: '85%', left: '7%' },
+    minimapPos: { top: '39%', left: '30%' },
     connections: {
       back: 'main_block_0',
       right: 'way_to_cse_hod_office',
@@ -2434,7 +2434,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CSE LAB 2',
     breadcrumb: ['Main Block', 'Ground Floor', 'CSE Lab 2'],
-    minimapPos: { top: '85%', left: '8%' },
+    minimapPos: { top: '38%', left: '29%' },
     connections: {
       back: 'way_to_cse_hod_office',
       atrium: 'way_to_cse_hod_office_2'
@@ -2470,7 +2470,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CSE HOD WAY',
     breadcrumb: ['Hostel', 'Academic', 'Main Block', 'Way to CSE HOD Office'],
-    minimapPos: { top: '85%', left: '8%' },
+    minimapPos: { top: '37%', left: '30%' },
     connections: {
       back: 'way_to_cse_lab',
       forward: 'way_to_cse_hod_office_2',
@@ -2525,7 +2525,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CSE HOD WAY',
     breadcrumb: ['Hostel', 'Academic', 'Main Block', 'Way to CSE HOD Office'],
-    minimapPos: { top: '85%', left: '8%' },
+    minimapPos: { top: '36%', left: '33%' },
     connections: {
       back: 'way_to_cse_lab',
       forward: 'way_to_cse_hod_office_2',
@@ -2580,7 +2580,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CSE HOD ATRIUM',
     breadcrumb: ['Hostel', 'Academic', 'Main Block', 'CSE HOD Atrium'],
-    minimapPos: { top: '85%', left: '9%' },
+    minimapPos: { top: '37%', left: '32%' },
     connections: {
       back: 'way_to_cse_hod_office',
       inside: 'cse_hod_office'
@@ -2625,7 +2625,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CSE HOD',
     breadcrumb: ['Hostel', 'Academic', 'Main Block', 'CSE HOD Office'],
-    minimapPos: { top: '85%', left: '10%' },
+    minimapPos: { top: '36%', left: '33%' },
     connections: {
       back: 'way_to_cse_hod_office_2'
     },
@@ -2668,7 +2668,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 90,
     floorLabel: 'CSE LAB',
     breadcrumb: ['Hostel', 'Academic', 'Main Block', 'CSE Lab'],
-    minimapPos: { top: '85%', left: '6%' },
+    minimapPos: { top: '40%', left: '28%' },
     connections: {
       back: 'way_to_cse_lab'
     },
@@ -2702,7 +2702,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'AUDI WAY 1',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Auditorium 1'],
-    minimapPos: { top: '92%', left: '15%' },
+    minimapPos: { top: '53%', left: '55%' },
     connections: {
       back: 'gate0',
       forward: 'way_to_auditorium_2'
@@ -2746,7 +2746,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'AUDI WAY 2',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Auditorium 2'],
-    minimapPos: { top: '88%', left: '18%' },
+    minimapPos: { top: '51%', left: '58%' },
     connections: {
       back: 'way_to_auditorium',
       forward: 'way_to_auditorium_3'
@@ -2790,7 +2790,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'AUDI WAY 3',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Auditorium 3'],
-    minimapPos: { top: '86%', left: '20%' },
+    minimapPos: { top: '49%', left: '61%' },
     connections: {
       back: 'way_to_auditorium_2',
       forward: 'main_auditorium',
@@ -2844,7 +2844,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'AUDITORIUM',
     breadcrumb: ['Hostel', 'Perimeter', 'Main Auditorium'],
-    minimapPos: { top: '84%', left: '22%' },
+    minimapPos: { top: '48%', left: '65%' },
     connections: {
       back: 'way_to_auditorium_3'
     },
@@ -2879,7 +2879,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'GROUND WAY',
     breadcrumb: ['Hostel', 'Perimeter', 'Way to Ground'],
-    minimapPos: { top: '82%', left: '26%' },
+    minimapPos: { top: '55%', left: '68%' },
     connections: {
       back: 'way_to_auditorium_3',
       forward: 'college_ground'
@@ -2924,7 +2924,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'GROUND',
     breadcrumb: ['Hostel', 'Perimeter', 'College Ground'],
-    minimapPos: { top: '80%', left: '30%' },
+    minimapPos: { top: '72%', left: '73%' },
     connections: {
       left: 'guru_bhavan_beside',
       right: 'sports_room',
@@ -2979,7 +2979,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'SPORTS',
     breadcrumb: ['Hostel', 'Perimeter', 'Sports Room'],
-    minimapPos: { top: '78%', left: '33%' },
+    minimapPos: { top: '56%', left: '77%' },
     connections: {
       left: 'college_ground',
       back: 'college_ground'
@@ -3015,7 +3015,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 90,
     floorLabel: 'GURU BHAVAN',
     breadcrumb: ['Hostel', 'Perimeter', 'Guru Bhavan'],
-    minimapPos: { top: '80%', left: '28%' },
+    minimapPos: { top: '77%', left: '81%' },
     connections: {
       right: 'college_ground',
       back: 'college_ground'
@@ -3050,7 +3050,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'GATE 0',
     breadcrumb: ['Hostel', 'Gates', 'Gate 0'],
-    minimapPos: { top: '98%', left: '20%' },
+    minimapPos: { top: '56%', left: '47%' },
     connections: {
       forward: 'gate1',
       back: 'way_to_canteen',
@@ -3096,7 +3096,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'GATE 1',
     breadcrumb: ['Hostel', 'Gates', 'Gate 1'],
-    minimapPos: { top: '95%', left: '30%' },
+    minimapPos: { top: '58%', left: '49%' },
     connections: {
       forward: 'gate2',
       back: 'gate0'
@@ -3140,7 +3140,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'GATE 2',
     breadcrumb: ['Hostel', 'Gates', 'Gate 2'],
-    minimapPos: { top: '90%', left: '42%' },
+    minimapPos: { top: '61%', left: '51%' },
     connections: {
       forward: 'way_to_mess',
       left: 'lobby',
@@ -3198,7 +3198,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'WAY MESS',
     breadcrumb: ['Hostel', 'Dining', 'Way to Mess'],
-    minimapPos: { top: '78%', left: '60%' },
+    minimapPos: { top: '66%', left: '56%' },
     connections: {
       back: 'gate2',
       forward: 'mess2'
@@ -3242,7 +3242,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'GYM',
     breadcrumb: ['Hostel', 'Recreation', 'Outer Gym'],
-    minimapPos: { top: '88%', left: '30%' },
+    minimapPos: { top: '64%', left: '47%' },
     connections: {
       back: 'gate2'
     },
@@ -3276,7 +3276,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'EXT',
     breadcrumb: ['Hostel', 'Grounds', 'Main Courtyard'],
-    minimapPos: { top: '85%', left: '50%' },
+    minimapPos: { top: '63%', left: '52%' },
     connections: {
       forward: 'lobby',
       back: 'gate2'
@@ -3320,7 +3320,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'G',
     breadcrumb: ['Hostel', 'Ground Floor', 'Lobby'],
-    minimapPos: { top: '50%', left: '50%' },
+    minimapPos: { top: '65%', left: '53%' },
     connections: {
       forward: 'floor2',
       back: 'gate2'
@@ -3376,7 +3376,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'MESS',
     breadcrumb: ['Hostel', 'Dining', 'Mess Serving Hall'],
-    minimapPos: { top: '65%', left: '80%' },
+    minimapPos: { top: '67%', left: '57%' },
     connections: {
       forward: 'mess2',
       back: 'lobby'
@@ -3420,7 +3420,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'MESS 2',
     breadcrumb: ['Hostel', 'Dining', 'Mess Veranda'],
-    minimapPos: { top: '65%', left: '85%' },
+    minimapPos: { top: '68%', left: '58%' },
     connections: {
       forward: 'way_to_gym',
       back: 'way_to_mess',
@@ -3478,7 +3478,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'WAY GYM',
     breadcrumb: ['Hostel', 'Fitness', 'Gym Pathway'],
-    minimapPos: { top: '70%', left: '88%' },
+    minimapPos: { top: '70%', left: '58%' },
     connections: {
       forward: 'main_gym',
       back: 'mess2'
@@ -3522,7 +3522,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'MAIN GYM',
     breadcrumb: ['Hostel', 'Fitness', 'Indoor Gym'],
-    minimapPos: { top: '75%', left: '90%' },
+    minimapPos: { top: '71%', left: '57%' },
     connections: {
       back: 'way_to_gym'
     },
@@ -3564,7 +3564,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F1',
     breadcrumb: ['Hostel', 'Floor 1', 'Main Corridor'],
-    minimapPos: { top: '40%', left: '40%' },
+    minimapPos: { top: '64%', left: '52%' },
     connections: {
       forward: 'floor2',
       back: 'lobby'
@@ -3600,7 +3600,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F2 Entrance',
     breadcrumb: ['Hostel', 'Floor 2', 'Entrance Landing'],
-    minimapPos: { top: '35%', left: '42%' },
+    minimapPos: { top: '64%', left: '53%' },
     connections: {
       forward: 'floor3',
       back: 'lobby',
@@ -3648,7 +3648,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F2 Entrance',
     breadcrumb: ['Hostel', 'Floor 2', 'Entrance Landing'],
-    minimapPos: { top: '35%', left: '42%' },
+    minimapPos: { top: '64%', left: '53%' },
     connections: {
       forward: 'floor3',
       back: 'lobby',
@@ -3696,7 +3696,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F2 - C1',
     breadcrumb: ['Hostel', 'Floor 2', 'Corridor 1'],
-    minimapPos: { top: '35%', left: '46%' },
+    minimapPos: { top: '63%', left: '54%' },
     connections: {
       forward: 'f2_corridor2',
       back: 'floor2'
@@ -3740,7 +3740,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F2 - C2',
     breadcrumb: ['Hostel', 'Floor 2', 'Corridor 2'],
-    minimapPos: { top: '35%', left: '50%' },
+    minimapPos: { top: '63%', left: '55%' },
     connections: {
       forward: 'f2_corridor3',
       back: 'f2_corridor1'
@@ -3792,7 +3792,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F2 - C3',
     breadcrumb: ['Hostel', 'Floor 2', 'Corridor 3'],
-    minimapPos: { top: '35%', left: '54%' },
+    minimapPos: { top: '64%', left: '56%' },
     connections: {
       back: 'f2_corridor2'
     },
@@ -3826,7 +3826,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F3',
     breadcrumb: ['Hostel', 'Floor 3', 'Corridor'],
-    minimapPos: { top: '30%', left: '50%' },
+    minimapPos: { top: '65%', left: '54%' },
     connections: {
       forward: 'floor4',
       back: 'floor2'
@@ -3873,7 +3873,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'MB 1F RIGHT',
     breadcrumb: ['Main Block', '1st Floor', 'Right Side Corridor'],
-    minimapPos: { top: '83%', left: '8%' },
+    minimapPos: { top: '38%', left: '35%' },
     connections: {
       forward: 'mb_1f_eee_rd',
       back: 'main_block_0',
@@ -3940,7 +3940,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'EEE R&D',
     breadcrumb: ['Main Block', '1st Floor', 'EEE R&D Center'],
-    minimapPos: { top: '82%', left: '9%' },
+    minimapPos: { top: '37%', left: '36%' },
     connections: {
       back: 'mb_1f_right'
     },
@@ -3975,7 +3975,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'EEE WAY 1',
     breadcrumb: ['Main Block', '1st Floor', 'Way to EEE HOD 1'],
-    minimapPos: { top: '83%', left: '10%' },
+    minimapPos: { top: '39%', left: '36%' },
     connections: {
       forward: 'mb_1f_way_to_eee_hod_2',
       back: 'mb_1f_right',
@@ -4021,7 +4021,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'EEE WAY 2',
     breadcrumb: ['Main Block', '1st Floor', 'Way to EEE HOD 2'],
-    minimapPos: { top: '83%', left: '12%' },
+    minimapPos: { top: '40%', left: '35%' },
     connections: {
       forward: 'mb_1f_way_to_eee_hod_3',
       right: 'mb_1f_way_to_eee_hod_1',
@@ -4068,7 +4068,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'EEE WAY 3',
     breadcrumb: ['Main Block', '1st Floor', 'Way to EEE HOD 3'],
-    minimapPos: { top: '83%', left: '14%' },
+    minimapPos: { top: '41%', left: '34%' },
     connections: {
       forward: 'mb_1f_eee_staff',
       back: 'mb_1f_way_to_eee_hod_2',
@@ -4143,7 +4143,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'EEE STAFF',
     breadcrumb: ['Main Block', '1st Floor', 'EEE Staff Room'],
-    minimapPos: { top: '83%', left: '16%' },
+    minimapPos: { top: '41%', left: '33%' },
     connections: {
       back: 'mb_1f_way_to_eee_hod_3',
       left: 'mb_1f_way_to_eee_hod_3'
@@ -4179,7 +4179,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'EEE HOD',
     breadcrumb: ['Main Block', '1st Floor', 'EEE HOD Office'],
-    minimapPos: { top: '83%', left: '16%' },
+    minimapPos: { top: '42%', left: '33%' },
     connections: {
       back: 'mb_1f_way_to_eee_hod_3'
     },
@@ -4214,7 +4214,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MICRO LAB',
     breadcrumb: ['Main Block', '1st Floor', 'Microcontroller Lab'],
-    minimapPos: { top: '83%', left: '12%' },
+    minimapPos: { top: '41%', left: '36%' },
     connections: {
       back: 'mb_1f_way_to_eee_hod_3'
     },
@@ -4249,7 +4249,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ANALOG LAB',
     breadcrumb: ['Main Block', '1st Floor', 'Analog Electronic Lab'],
-    minimapPos: { top: '83%', left: '15%' },
+    minimapPos: { top: '42%', left: '35%' },
     connections: {
       back: 'mb_1f_way_to_eee_hod_3'
     },
@@ -4284,7 +4284,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 90,
     floorLabel: 'MBA BLOCK',
     breadcrumb: ['Main Block', '1st Floor', 'MBA Block'],
-    minimapPos: { top: '83%', left: '4%' },
+    minimapPos: { top: '36%', left: '29%' },
     connections: {
       forward: 'mb_1f_way_to_eee_from_mba',
       right: 'mb_1f_mba_hod_staff',
@@ -4349,7 +4349,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MBA HOD',
     breadcrumb: ['Main Block', '1st Floor', 'MBA HOD & Staff Room'],
-    minimapPos: { top: '83%', left: '3%' },
+    minimapPos: { top: '35%', left: '28%' },
     connections: {
       back: 'mb_1f_mba_block'
     },
@@ -4384,7 +4384,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 90,
     floorLabel: 'WAY EEE',
     breadcrumb: ['Main Block', '1st Floor', 'Way to EEE HOD Office'],
-    minimapPos: { top: '83%', left: '6%' },
+    minimapPos: { top: '39%', left: '32%' },
     connections: {
       forward: 'mb_1f_way_to_eee_hod_2',
       back: 'mb_1f_mba_block'
@@ -4421,7 +4421,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'MB 2F LEFT',
     breadcrumb: ['Main Block', '2nd Floor', 'Left Side Corridor'],
-    minimapPos: { top: '82%', left: '4%' },
+    minimapPos: { top: '36%', left: '29%' },
     connections: {
       forward: 'mb_2f_left_corridor',
       left: 'mb_2f_mba_hod',
@@ -4497,7 +4497,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: '2F CORRIDOR',
     breadcrumb: ['Main Block', '2nd Floor', 'Left Corridor'],
-    minimapPos: { top: '82%', left: '3%' },
+    minimapPos: { top: '35%', left: '30%' },
     connections: {
       forward: 'mb_2f_ece_hod',
       back: 'mb_2f_way_to_ece_lab',
@@ -4545,7 +4545,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MBA HOD',
     breadcrumb: ['Main Block', '2nd Floor', 'MBA HOD Office'],
-    minimapPos: { top: '82%', left: '2%' },
+    minimapPos: { top: '34%', left: '28%' },
     connections: {
       back: 'mb_2f_left_corridor',
       forward: 'mb_2f_left_corridor',
@@ -4582,7 +4582,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'MBA STAFF',
     breadcrumb: ['Main Block', '2nd Floor', 'MBA Staff Room'],
-    minimapPos: { top: '82%', left: '2%' },
+    minimapPos: { top: '34%', left: '31%' },
     connections: {
       back: 'mb_2f_left',
       left: 'mb_2f_left'
@@ -4618,7 +4618,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 270,
     floorLabel: 'MB 2F RIGHT',
     breadcrumb: ['Main Block', '2nd Floor', 'Right Side Corridor'],
-    minimapPos: { top: '82%', left: '8%' },
+    minimapPos: { top: '38%', left: '35%' },
     connections: {
       back: 'mb_1f_right',
       down: 'mb_1f_right',
@@ -4684,7 +4684,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ECE HOD',
     breadcrumb: ['Main Block', '2nd Floor', 'E&CE HOD Office'],
-    minimapPos: { top: '82%', left: '9%' },
+    minimapPos: { top: '37%', left: '36%' },
     connections: {
       back: 'mb_2f_right',
       left: 'mb_2f_left_corridor'
@@ -4729,7 +4729,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'EMBEDDED LAB',
     breadcrumb: ['Main Block', '2nd Floor', 'Way to Embedded System Lab'],
-    minimapPos: { top: '82%', left: '9%' },
+    minimapPos: { top: '39%', left: '36%' },
     connections: {
       back: 'mb_2f_right',
       forward: 'mb_2f_way_to_ece_lab',
@@ -4776,7 +4776,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'EMBEDDED LAB',
     breadcrumb: ['Main Block', '2nd Floor', 'Embedded System Laboratory'],
-    minimapPos: { top: '82%', left: '9%' },
+    minimapPos: { top: '40%', left: '36%' },
     connections: {
       back: 'mb_2f_embedded_lab',
       left: 'mb_2f_embedded_lab'
@@ -4812,7 +4812,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ECE LAB WAY',
     breadcrumb: ['Main Block', '2nd Floor', 'Way to ECE Lab'],
-    minimapPos: { top: '82%', left: '10%' },
+    minimapPos: { top: '40%', left: '35%' },
     connections: {
       back: 'mb_2f_embedded_lab',
       forward: 'mb_2f_ece_lab_left',
@@ -4868,7 +4868,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 0,
     floorLabel: 'ECE ATRIUM',
     breadcrumb: ['Main Block', '2nd Floor', 'ECE Lab Left Side'],
-    minimapPos: { top: '82%', left: '11%' },
+    minimapPos: { top: '41%', left: '34%' },
     connections: {
       back: 'mb_2f_way_to_ece_lab',
       left: 'mb_2f_ece_staff_2',
@@ -4934,7 +4934,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ECE LAB 1',
     breadcrumb: ['Main Block', '2nd Floor', 'ECE Lab 1 Project Lab'],
-    minimapPos: { top: '82%', left: '12%' },
+    minimapPos: { top: '42%', left: '34%' },
     connections: {
       back: 'mb_2f_ece_lab_left',
       right: 'mb_2f_ece_lab_left'
@@ -4970,7 +4970,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ECE LAB 2',
     breadcrumb: ['Main Block', '2nd Floor', 'ECE Lab 2'],
-    minimapPos: { top: '82%', left: '12%' },
+    minimapPos: { top: '42%', left: '35%' },
     connections: {
       back: 'mb_2f_ece_lab_left',
       left: 'mb_2f_ece_lab_left'
@@ -5006,7 +5006,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ECE STAFF 1',
     breadcrumb: ['Main Block', '2nd Floor', 'ECE Staff Room 1'],
-    minimapPos: { top: '82%', left: '13%' },
+    minimapPos: { top: '41%', left: '33%' },
     connections: {
       back: 'mb_2f_ece_lab_left',
       right: 'mb_2f_ece_lab_left'
@@ -5042,7 +5042,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ECE STAFF 2',
     breadcrumb: ['Main Block', '2nd Floor', 'ECE Staff Room 2'],
-    minimapPos: { top: '82%', left: '13%' },
+    minimapPos: { top: '41%', left: '32%' },
     connections: {
       back: 'mb_2f_ece_lab_left',
       right: 'mb_2f_ece_lab_left'
@@ -5078,7 +5078,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 280,
     floorLabel: 'MB 3F LEFT',
     breadcrumb: ['Main Block', '3rd Floor', 'Left Side'],
-    minimapPos: { top: '82%', left: '4%' },
+    minimapPos: { top: '36%', left: '29%' },
     connections: {
       forward: 'mb_3f_hod',
       right: 'mb_3f_way_to_ise_hod_1',
@@ -5143,7 +5143,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'MB HOD DS',
     breadcrumb: ['Main Block', '3rd Floor', 'HOD Office & Data Science Staff'],
-    minimapPos: { top: '80%', left: '3%' },
+    minimapPos: { top: '35%', left: '28%' },
     connections: {
       back: 'mb_3f_left'
     },
@@ -5178,7 +5178,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 65,
     floorLabel: 'WAY ISE 1',
     breadcrumb: ['Main Block', '3rd Floor', 'Way to ISE HOD Office 1'],
-    minimapPos: { top: '83%', left: '5%' },
+    minimapPos: { top: '36%', left: '31%' },
     connections: {
       forward: 'mb_3f_ise_hod',
       left: 'mb_3f_ise_staff',
@@ -5234,7 +5234,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ISE HOD',
     breadcrumb: ['Main Block', '3rd Floor', 'ISE HOD Office'],
-    minimapPos: { top: '84%', left: '6%' },
+    minimapPos: { top: '37%', left: '31%' },
     connections: {
       back: 'mb_3f_way_to_ise_hod_1',
       right: 'mb_3f_ise_staff'
@@ -5279,7 +5279,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'ISE STAFF',
     breadcrumb: ['Main Block', '3rd Floor', 'ISE Staff Room'],
-    minimapPos: { top: '85%', left: '7%' },
+    minimapPos: { top: '37%', left: '32%' },
     connections: {
       back: 'mb_3f_ise_hod',
       left: 'mb_3f_way_to_ise_hod_1',
@@ -5334,7 +5334,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'WAY AIML',
     breadcrumb: ['Main Block', '3rd Floor', 'Way to AIML HOD Office'],
-    minimapPos: { top: '86%', left: '8%' },
+    minimapPos: { top: '38%', left: '32%' },
     connections: {
       back: 'mb_3f_ise_staff',
       forward: 'mb_3f_aiml_hod'
@@ -5379,7 +5379,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'AIML HOD',
     breadcrumb: ['Main Block', '3rd Floor', 'AIML HOD Office'],
-    minimapPos: { top: '87%', left: '9%' },
+    minimapPos: { top: '39%', left: '33%' },
     connections: {
       back: 'mb_3f_way_to_aiml_hod',
       left: 'mb_3f_aiml_staff'
@@ -5424,7 +5424,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'AIML STAFF',
     breadcrumb: ['Main Block', '3rd Floor', 'AIML Staff Room'],
-    minimapPos: { top: '88%', left: '10%' },
+    minimapPos: { top: '39%', left: '34%' },
     connections: {
       back: 'mb_3f_aiml_hod',
       forward: 'mb_3f_way_to_cse_aiml',
@@ -5470,7 +5470,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 270,
     floorLabel: 'MB 3F RIGHT',
     breadcrumb: ['Main Block', '3rd Floor', 'Right Side Corridor'],
-    minimapPos: { top: '82%', left: '8%' },
+    minimapPos: { top: '38%', left: '35%' },
     connections: {
       down: 'mb_2f_right',
       back: 'mb_2f_right',
@@ -5527,7 +5527,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CS(ICB) HOD',
     breadcrumb: ['Main Block', '3rd Floor', 'CS(ICB) HOD Room'],
-    minimapPos: { top: '83%', left: '8%' },
+    minimapPos: { top: '37%', left: '35%' },
     connections: {
       back: 'mb_3f_right',
       left: 'mb_3f_right',
@@ -5574,7 +5574,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 25,
     floorLabel: 'WAY CSE',
     breadcrumb: ['Main Block', '3rd Floor', 'Way to CSE(AIML) 1'],
-    minimapPos: { top: '83%', left: '8%' },
+    minimapPos: { top: '39%', left: '35%' },
     connections: {
       back: 'mb_3f_right',
       down: 'mb_3f_right',
@@ -5632,7 +5632,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'AIML LAB',
     breadcrumb: ['Main Block', '3rd Floor', 'CSE(AIML) Lab'],
-    minimapPos: { top: '83%', left: '9%' },
+    minimapPos: { top: '40%', left: '35%' },
     connections: {
       back: 'mb_3f_way_to_cse_aiml',
       right: 'mb_3f_way_to_cse_aiml'
@@ -5668,7 +5668,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CSE HOD',
     breadcrumb: ['Main Block', '3rd Floor', 'CSE(AIML) HOD Office'],
-    minimapPos: { top: '84%', left: '9%' },
+    minimapPos: { top: '40%', left: '34%' },
     connections: {
       back: 'mb_3f_way_to_cse_aiml',
       left: 'mb_3f_cse_aiml_staff'
@@ -5713,7 +5713,7 @@ export const HOSTEL_VIEWPOINTS = {
     initialLon: 180,
     floorLabel: 'CSE STAFF',
     breadcrumb: ['Main Block', '3rd Floor', 'CSE(AIML) Staff Room'],
-    minimapPos: { top: '85%', left: '10%' },
+    minimapPos: { top: '41%', left: '34%' },
     connections: {
       left: 'mb_3f_cse_aiml_hod',
       back: 'mb_3f_cse_aiml_hod'
@@ -5748,7 +5748,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F4',
     breadcrumb: ['Hostel', 'Floor 4', 'Corridor'],
-    minimapPos: { top: '25%', left: '55%' },
+    minimapPos: { top: '65%', left: '55%' },
     connections: {
       forward: 'f5_entrance',
       back: 'floor3'
@@ -5784,7 +5784,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F5 Entrance',
     breadcrumb: ['Hostel', 'Floor 5', 'Main Entrance'],
-    minimapPos: { top: '20%', left: '50%' },
+    minimapPos: { top: '63%', left: '52%' },
     connections: {
       forward: 'f5_corridor1',
       back: 'floor4'
@@ -5828,7 +5828,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F5 - C1',
     breadcrumb: ['Hostel', 'Floor 5', 'Corridor 1 (Lobby)'],
-    minimapPos: { top: '20%', left: '53%' },
+    minimapPos: { top: '62%', left: '53%' },
     connections: {
       forward: 'f5_corridor2',
       back: 'f5_entrance'
@@ -5880,7 +5880,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F5 - C2',
     breadcrumb: ['Hostel', 'Floor 5', 'Corridor 2 (R517-524)'],
-    minimapPos: { top: '20%', left: '57%' },
+    minimapPos: { top: '62%', left: '54%' },
     connections: {
       forward: 'f5_corridor3',
       back: 'f5_corridor1'
@@ -5924,7 +5924,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F5 - C3',
     breadcrumb: ['Hostel', 'Floor 5', 'Corridor 3 (Water Station)'],
-    minimapPos: { top: '20%', left: '62%' },
+    minimapPos: { top: '62%', left: '55%' },
     connections: {
       forward: 'f5_corridor7',
       left: 'room_525',
@@ -5986,7 +5986,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: '525',
     breadcrumb: ['Hostel', 'Floor 5', 'Room 525 Suite'],
-    minimapPos: { top: '15%', left: '62%' },
+    minimapPos: { top: '61%', left: '56%' },
     connections: {
       back: 'f5_corridor3'
     },
@@ -6020,7 +6020,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F5 - C7',
     breadcrumb: ['Hostel', 'Floor 5', 'Corridor 7'],
-    minimapPos: { top: '20%', left: '66%' },
+    minimapPos: { top: '63%', left: '56%' },
     connections: {
       forward: 'f5_corridor8',
       back: 'f5_corridor3'
@@ -6064,7 +6064,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'F5 - C8',
     breadcrumb: ['Hostel', 'Floor 5', 'Corridor 8'],
-    minimapPos: { top: '20%', left: '70%' },
+    minimapPos: { top: '64%', left: '56%' },
     connections: {
       forward: 'f5_gurudwara',
       back: 'f5_corridor7'
@@ -6100,7 +6100,7 @@ export const HOSTEL_VIEWPOINTS = {
     hasImage: true,
     floorLabel: 'GURU',
     breadcrumb: ['Hostel', 'Floor 5', 'Gurudwara Sahib'],
-    minimapPos: { top: '20%', left: '75%' },
+    minimapPos: { top: '65%', left: '56%' },
     connections: {
       back: 'f5_corridor8'
     },
