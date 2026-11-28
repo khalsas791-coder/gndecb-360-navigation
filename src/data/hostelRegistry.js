@@ -38,7 +38,7 @@ export const HOSTEL_IMAGES = Object.freeze({
   wayToMainBlock3: '/way_to_main_block_3.jpeg',
   wayToMainBlock4: '/way_to_main_block_4.jpeg',
   wayTo2ndGate: '/way_to_2nd_gate.jpeg',
-  wayTo2ndGate2: '/way_to_2nd_gate_2.jpeg',
+  wayTo2ndGate2: '/way_to_2nd_gate_2.jpeg?v=2',
   campusSecondGate: '/campus_second_gate.jpeg',
   campusParking: '/campus_parking.jpeg',
   wayToMechanical: '/way_to_mechanical.jpeg',

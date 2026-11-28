@@ -1776,12 +1776,12 @@ body, html {
   .mobile-chips-bar {
     display: flex !important;
     align-items: center;
-    gap: 7px;
+    gap: 5px;
     position: fixed;
     top: calc(64px + env(safe-area-inset-top, 0px));
     left: 0;
     right: 0;
-    padding: 0 12px;
+    padding: 0 10px;
     z-index: 38;
     overflow-x: auto;
     scrollbar-width: none;
@@ -1796,9 +1796,9 @@ body, html {
   .gmap-chip {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    height: 30px;
-    padding: 0 11px;
+    gap: 4px;
+    height: 29px;
+    padding: 0 8.5px;
     border-radius: 9999px;
     background: rgba(13, 21, 38, 0.86);
     backdrop-filter: blur(18px);
@@ -1806,7 +1806,7 @@ body, html {
     border: 1px solid rgba(255, 255, 255, 0.16);
     color: #e2e8f0;
     font-family: var(--font-main);
-    font-size: 0.72rem;
+    font-size: 0.69rem;
     font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
@@ -2128,8 +2128,8 @@ body, html {
   }
 
   .minimap-card.mobile-visible.expanded {
-    width: calc(100vw - 24px) !important;
-    max-width: 356px !important;
+    width: calc(100vw - 66px) !important;
+    max-width: 320px !important;
     z-index: 48 !important;
   }
 
