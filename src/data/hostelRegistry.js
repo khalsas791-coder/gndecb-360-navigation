@@ -4501,8 +4501,7 @@ export const HOSTEL_VIEWPOINTS = {
     connections: {
       forward: 'mb_2f_ece_hod',
       back: 'mb_2f_way_to_ece_lab',
-      right: 'mb_2f_way_to_ece_lab',
-      left: 'mb_2f_mba_hod'
+      right: 'mb_2f_way_to_ece_lab'
     },
     hotspots: [
       {
@@ -4513,15 +4512,6 @@ export const HOSTEL_VIEWPOINTS = {
         title: 'Way to E&CE HOD Office',
         subtitle: 'Advance along 2nd Floor balcony corridor towards Department of E&CE',
         targetScene: 'mb_2f_ece_hod'
-      },
-      {
-        lon: 255,
-        lat: -10,
-        type: 'arrow',
-        arrowDir: 'left',
-        title: 'MBA HOD Office',
-        subtitle: 'Head of Department Office — MBA (2nd Floor)',
-        targetScene: 'mb_2f_mba_hod'
       },
       {
         lon: 180,
@@ -4562,8 +4552,8 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'mb_2f_left_corridor'
       },
       {
-        lon: 180,
-        lat: -6,
+        lon: 138,
+        lat: 26,
         type: 'info',
         title: 'Office of the Head of Department — MBA',
         subtitle: 'Department of Management Studies (2nd Floor)',
@@ -4655,21 +4645,13 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'mb_2f_embedded_lab'
       },
       {
-        lon: 66,
-        lat: -10,
+        lon: 90,
+        lat: -6,
         type: 'arrow',
-        arrowDir: 'left',
+        arrowDir: 'forward',
         title: 'MBA HOD Office',
         subtitle: 'Head of Department Office — MBA (2nd Floor)',
         targetScene: 'mb_2f_mba_hod'
-      },
-      {
-        lon: 90,
-        lat: -6,
-        type: 'info',
-        title: '2nd Floor Right Wing Balcony',
-        subtitle: 'Department of Electronics & Communication Engineering',
-        info: 'Second-floor balcony corridor overlooking the central academic block courtyard. Provides access to the MBA Department Head office, Embedded Systems laboratories, and vertical stairwell.'
       }
     ]
   },
@@ -4686,19 +4668,10 @@ export const HOSTEL_VIEWPOINTS = {
     breadcrumb: ['Main Block', '2nd Floor', 'E&CE HOD Office'],
     minimapPos: { top: '37%', left: '36%' },
     connections: {
-      back: 'mb_2f_right',
+      back: 'mb_2f_left_corridor',
       left: 'mb_2f_left_corridor'
     },
     hotspots: [
-      {
-        lon: 78,
-        lat: -10,
-        type: 'arrow',
-        arrowDir: 'back',
-        title: 'Exit to 2nd Floor Right Corridor',
-        subtitle: 'Return to 2nd Floor corridor and staircase landing',
-        targetScene: 'mb_2f_right'
-      },
       {
         lon: 100,
         lat: -10,
@@ -4737,7 +4710,7 @@ export const HOSTEL_VIEWPOINTS = {
     },
     hotspots: [
       {
-        lon: 105,
+        lon: 280,
         lat: -10,
         type: 'arrow',
         arrowDir: 'back',
@@ -4821,7 +4794,7 @@ export const HOSTEL_VIEWPOINTS = {
     },
     hotspots: [
       {
-        lon: 18,
+        lon: 68,
         lat: -10,
         type: 'arrow',
         arrowDir: 'forward',
@@ -4839,10 +4812,10 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'mb_2f_ece_lab_left'
       },
       {
-        lon: 345,
+        lon: 278,
         lat: -10,
         type: 'arrow',
-        arrowDir: 'left',
+        arrowDir: 'forward',
         title: 'Return to 2nd Floor Left Corridor',
         subtitle: 'Walk back to 2nd Floor Left Wing Corridor',
         targetScene: 'mb_2f_left_corridor'
