@@ -15,10 +15,15 @@
     <meta property="og:description" content="Explore Guru Nanak Dev Engineering College, Bidar through high-definition 360° virtual reality navigation. Developed by Department of CSE (AI&ML)." />
     <meta property="og:image" content="/gndec_logo_web.png" />
     
-    <!-- Google Fonts -->
+    <!-- Preload critical hero emblem & form-to-email DNS -->
+    <link rel="preload" as="image" href="/gndec_logo_web.png" fetchpriority="high" />
+    <link rel="dns-prefetch" href="https://api.web3forms.com" />
+
+    <!-- Google Fonts (non-blocking initial render) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
   </head>
   <body>
     <div id="app"></div>

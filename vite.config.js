@@ -2,7 +2,16 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   build: {
-    chunkSizeWarningLimit: 1200
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three') || id.includes('node_modules\\three')) {
+            return 'three';
+          }
+        }
+      }
+    }
   },
   server: {
     watch: {

@@ -8,9 +8,9 @@
 export const CAMPUS_IMAGES = Object.freeze({
   mainGate: '/panoramas/campus/main-gate/main-gate-01.jpeg',
   secondGate: '/panoramas/campus/second-gate/second-gate-01.jpeg',
-  mainBlock: '/panoramas/campus/main-block/main-block-01.jpeg',
+  mainBlock: '/panoramas/campus/main-block/main-block-01.webp',
   canteen: '/panoramas/campus/canteen/canteen-01.jpeg',
-  auditorium: '/panoramas/campus/auditorium/auditorium-01.jpeg',
+  auditorium: '/panoramas/campus/auditorium/auditorium-01.webp',
   sportsRoom: '/panoramas/campus/sports-room/sports-room-01.jpeg',
   collegeGround: '/panoramas/campus/college-ground/college-ground-01.jpeg'
 });
@@ -67,7 +67,7 @@ export const CAMPUS_VIEWPOINTS = {
     name: 'College 2nd Gate',
     subtitle: 'Secondary Access Gate & Sports Complex Approach',
     category: 'Campus Entrances',
-    image: '/campus_second_gate.jpeg',
+    image: '/campus_second_gate.webp',
     hasImage: true,
     floorLabel: 'GATE 2',
     breadcrumb: ['Campus', 'Entrances', 'College 2nd Gate'],
@@ -112,7 +112,7 @@ export const CAMPUS_VIEWPOINTS = {
     subtitle: 'Central Administrative Wing, Dean Office & Lecture Halls',
     category: 'Academic Complex',
     image: CAMPUS_IMAGES.mainBlock,
-    expectedPath: 'public/panoramas/campus/main-block/main-block-01.jpeg',
+    expectedPath: 'public/panoramas/campus/main-block/main-block-01.webp',
     hasImage: true,
     floorLabel: 'MAIN BLK',
     breadcrumb: ['Campus', 'Academics', 'Main Block'],
@@ -212,7 +212,7 @@ export const CAMPUS_VIEWPOINTS = {
     subtitle: 'Grand Multipurpose Auditorium & Convocation Hall',
     category: 'Cultural & Events',
     image: CAMPUS_IMAGES.auditorium,
-    expectedPath: 'public/panoramas/campus/auditorium/auditorium-01.jpeg',
+    expectedPath: 'public/panoramas/campus/auditorium/auditorium-01.webp',
     hasImage: true,
     floorLabel: 'AUDI',
     breadcrumb: ['Campus', 'Events', 'Auditorium'],

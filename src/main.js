@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import './style.css';
 import './landing.css';
 import {
@@ -12,6 +11,12 @@ import {
 import { runFullDiagnostic } from './utils/validator.js';
 
 // ============================================================================
+// BOOKING & EMAIL CONFIGURATION
+// ============================================================================
+const BOOKING_TARGET_EMAIL = 'khalsas791@gmail.com';
+const WEB3FORMS_ACCESS_KEY = (import.meta.env.VITE_WEB3FORMS_KEY || '').trim();
+
+// ============================================================================
 // GLOBAL APPLICATION STATE
 // ============================================================================
 let currentSection = 'hostel'; // 'campus' | 'hostel'
@@ -22,16 +27,35 @@ let lastVisitedCampusScene = 'campus_main_gate';
 let isAutoRotating = false;
 let isLoadingTexture = false;
 
-// High-Performance Texture Cache & Predictive Preloader
+// Lazy-loaded Three.js & LRU Texture Cache (prevents heavy initial load & mobile OOM)
+let THREE = null;
+let threeModulePromise = null;
+let threeViewerPromise = null;
+let animationFrameId = null;
+let isTourActive = false;
+let warmupScheduled = false;
+
+const MAX_CACHED_TEXTURES = 12;
 const textureCache = new Map();
 const pendingTextureLoads = new Map();
 let loaderTimeout = null;
 let activeLoadToken = 0;
 
 // Three.js Core Variables
-let scene, camera, renderer, sphereMesh, textureLoader, panoramaMaterial;
+let scene, camera, renderer, sphereMesh, panoramaMaterial;
 let isUserInteracting = false;
 let zoomHudTimer = null;
+
+function loadThreeModule() {
+  if (THREE) return Promise.resolve(THREE);
+  if (!threeModulePromise) {
+    threeModulePromise = import('three').then((mod) => {
+      THREE = mod;
+      return mod;
+    });
+  }
+  return threeModulePromise;
+}
 
 /**
  * Compute full zoom-out vertical FOV across all devices.
@@ -973,34 +997,39 @@ function initApp() {
     <div id="modal-booking" class="modal-backdrop">
       <div class="modal-card">
         <button class="modal-close" data-close="modal-booking">&times;</button>
-        <h3 class="modal-title">Schedule a Campus & Hostel Visit</h3>
-        <p class="modal-subtitle">Experience GNDECB world-class academic and living facilities in person.</p>
+        <h3 class="modal-title">Schedule a College Visit</h3>
+        <p class="modal-subtitle">Book an in-person GNDECB Bidar campus tour — requests go straight to khalsas791@gmail.com.</p>
         
         <form id="form-booking">
           <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" class="form-input" placeholder="e.g. Harpreet Singh" required />
+            <label for="booking-name">Full Name</label>
+            <input id="booking-name" name="name" type="text" class="form-input" placeholder="e.g. Harpreet Singh" required />
           </div>
           <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" class="form-input" placeholder="harpreet@example.com" required />
+            <label for="booking-email">Your Email Address</label>
+            <input id="booking-email" name="email" type="email" class="form-input" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="booking-phone">Phone Number (Optional)</label>
+            <input id="booking-phone" name="phone" type="tel" class="form-input" placeholder="e.g. +91 98765 43210" />
           </div>
           <div class="feature-grid">
             <div class="form-group" style="margin:0;">
-              <label>Tour Preference</label>
-              <select class="form-select">
-                <option>Complete Campus & Hostel Tour</option>
-                <option>Hostel Accommodation Only (Suite 525)</option>
-                <option>Academic Blocks & Laboratories</option>
-                <option>Sports Complex & Grounds</option>
+              <label for="booking-preference">Tour Preference</label>
+              <select id="booking-preference" name="tour_preference" class="form-select">
+                <option value="College Tour" selected>College Tour</option>
               </select>
             </div>
             <div class="form-group" style="margin:0;">
-              <label>Visit Date</label>
-              <input type="date" class="form-input" value="${new Date().toISOString().split('T')[0]}" required />
+              <label for="booking-date">Visit Date</label>
+              <input id="booking-date" name="visit_date" type="date" class="form-input" min="${new Date().toISOString().split('T')[0]}" value="${new Date().toISOString().split('T')[0]}" required />
             </div>
           </div>
-          <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:1rem; padding:0.8rem;">
+          <div id="booking-status" class="booking-status" role="status" aria-live="polite"></div>
+          <a id="booking-mailto-fallback" class="booking-fallback-btn" href="mailto:khalsas791@gmail.com" target="_blank" rel="noopener">
+            <span>Open Email App to Send to khalsas791@gmail.com</span>
+          </a>
+          <button type="submit" id="btn-booking-submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:1rem; padding:0.8rem;">
             <span>Confirm Visit Appointment</span>
           </button>
         </form>
@@ -1086,10 +1115,8 @@ function initApp() {
   `;
 
   renderSceneQuickBar();
-  initThreeViewer();
   setupEventListeners();
   setupPortalEventListeners();
-  loadScene(currentSceneId);
   handleInitialRoute();
 }
 
@@ -1198,10 +1225,38 @@ function setTargetFov(nextFov, showHud = true) {
   }, 1300);
 }
 
+async function ensureThreeViewer() {
+  if (renderer && camera && scene && THREE) return;
+  if (threeViewerPromise) return threeViewerPromise;
+  threeViewerPromise = (async () => {
+    await loadThreeModule();
+    if (!renderer) {
+      initThreeViewer();
+    }
+  })();
+  try {
+    await threeViewerPromise;
+  } finally {
+    threeViewerPromise = null;
+  }
+}
+
+function startRenderLoop() {
+  if (!isTourActive || animationFrameId !== null || !renderer || !scene || !camera) return;
+  animationFrameId = requestAnimationFrame(animate);
+}
+
+function stopRenderLoop() {
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+}
+
 function initThreeViewer() {
   const canvas = document.getElementById('webgl-canvas');
-  if (!canvas) return;
-  
+  if (!canvas || !THREE) return;
+
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight, 1, 1100);
   camera.target = new THREE.Vector3(0, 0, 0);
@@ -1209,8 +1264,6 @@ function initThreeViewer() {
   // High-fidelity sphere geometry: 144 x 108 segments eliminates geometric polygon distortion
   const geometry = new THREE.SphereGeometry(500, 144, 108);
   geometry.scale(-1, 1, 1); // Invert sphere so texture displays on inner surface
-
-  textureLoader = new THREE.TextureLoader();
 
   // Google Street View sharpness shader: trilinear mipmaps + negative LOD bias + CAS sharpening
   panoramaMaterial = createPanoramaMaterial();
@@ -1233,7 +1286,9 @@ function initThreeViewer() {
   window.addEventListener('resize', onWindowResize);
   canvas.addEventListener('wheel', onDocumentMouseWheel, { passive: false });
 
-  animate();
+  if (isTourActive) {
+    startRenderLoop();
+  }
 }
 
 // ============================================================================
@@ -1243,7 +1298,7 @@ function initThreeViewer() {
 /**
  * Switch experience mode ('campus' or 'hostel')
  */
-function setExperienceSection(section) {
+function setExperienceSection(section, skipLoad = false) {
   if (currentSection === section) return;
 
   currentSection = section;
@@ -1256,10 +1311,11 @@ function setExperienceSection(section) {
 
   renderSceneQuickBar();
 
-  // Load appropriate scene for this section
-  const targetScene = section === 'campus' ? lastVisitedCampusScene : lastVisitedHostelScene;
-  loadScene(targetScene);
-  showToast(`Switched to ${ALL_SECTIONS[section].title}`);
+  if (!skipLoad) {
+    const targetScene = section === 'campus' ? lastVisitedCampusScene : lastVisitedHostelScene;
+    loadScene(targetScene);
+    showToast(`Switched to ${ALL_SECTIONS[section].title}`);
+  }
 }
 
 /**
@@ -1314,77 +1370,139 @@ function resetToFullView() {
 }
 
 /**
- * High-Performance Asynchronous Texture Loader with Memory Caching
- * Paired with custom CAS + LOD-bias GLSL shader for Google Street View zero-blur clarity
+ * High-Performance Asynchronous Texture Loader with Off-Thread Image Decoding & LRU Cache
  */
-function getOrLoadTexture(url) {
+function setCachedTexture(url, texture) {
   if (textureCache.has(url)) {
-    return Promise.resolve(textureCache.get(url));
+    textureCache.delete(url);
+  }
+  textureCache.set(url, texture);
+
+  const activeImageUrl = getViewpoint(currentSceneId)?.image;
+  while (textureCache.size > MAX_CACHED_TEXTURES) {
+    const oldestKey = textureCache.keys().next().value;
+    if (!oldestKey) break;
+    if (oldestKey === activeImageUrl && textureCache.size > 1) {
+      const activeTex = textureCache.get(oldestKey);
+      textureCache.delete(oldestKey);
+      textureCache.set(oldestKey, activeTex);
+      continue;
+    }
+    if (oldestKey === activeImageUrl) break;
+    const evicted = textureCache.get(oldestKey);
+    textureCache.delete(oldestKey);
+    evicted?.dispose?.();
+  }
+}
+
+function loadDecodedImage(url, fetchPriority = 'high') {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+    if ('fetchPriority' in img) {
+      img.fetchPriority = fetchPriority;
+    }
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {}).finally(() => resolve(img));
+      } else {
+        resolve(img);
+      }
+    };
+    img.onerror = (err) => reject(err);
+    img.src = url;
+  });
+}
+
+function getOrLoadTexture(url, fetchPriority = 'high') {
+  if (textureCache.has(url)) {
+    const cached = textureCache.get(url);
+    textureCache.delete(url);
+    textureCache.set(url, cached);
+    return Promise.resolve(cached);
   }
   if (pendingTextureLoads.has(url)) {
     return pendingTextureLoads.get(url);
   }
 
-  const p = new Promise((resolve, reject) => {
-    textureLoader.load(
-      url,
-      (texture) => {
-        texture.colorSpace = THREE.SRGBColorSpace;
-        // Trilinear mipmaps + max anisotropy + GLSL negative LOD bias & CAS sharpen = zero shimmer + zero blur
-        texture.generateMipmaps = true;
-        texture.minFilter = THREE.LinearMipmapLinearFilter;
-        texture.magFilter = THREE.LinearFilter;
-        const maxAniso = renderer ? renderer.capabilities.getMaxAnisotropy() : 16;
-        texture.anisotropy = Math.min(16, maxAniso || 16);
-        // Equirectangular wraps seamlessly across 360° horizontally
-        texture.wrapS = THREE.RepeatWrapping;
-        texture.wrapT = THREE.ClampToEdgeWrapping;
-        texture.needsUpdate = true;
+  const p = Promise.all([loadDecodedImage(url, fetchPriority), loadThreeModule()])
+    .then(([img, ThreeMod]) => {
+      const texture = new ThreeMod.Texture(img);
+      texture.colorSpace = ThreeMod.SRGBColorSpace;
+      texture.generateMipmaps = true;
+      texture.minFilter = ThreeMod.LinearMipmapLinearFilter;
+      texture.magFilter = ThreeMod.LinearFilter;
+      const maxAniso = renderer ? renderer.capabilities.getMaxAnisotropy() : 16;
+      texture.anisotropy = Math.min(16, maxAniso || 16);
+      texture.wrapS = ThreeMod.RepeatWrapping;
+      texture.wrapT = ThreeMod.ClampToEdgeWrapping;
+      texture.needsUpdate = true;
 
-        textureCache.set(url, texture);
-        pendingTextureLoads.delete(url);
-        resolve(texture);
-      },
-      undefined,
-      (err) => {
-        pendingTextureLoads.delete(url);
-        reject(err);
-      }
-    );
-  });
+      setCachedTexture(url, texture);
+      pendingTextureLoads.delete(url);
+      return texture;
+    })
+    .catch((err) => {
+      pendingTextureLoads.delete(url);
+      throw err;
+    });
 
   pendingTextureLoads.set(url, p);
   return p;
 }
 
 /**
- * Predictive background preloader: eagerly preloads connected neighbor textures
- * so navigation clicks resolve with 0ms instantaneous cache hits
+ * Priority-ordered, sequential background neighbor preloader:
+ * Prevents network/main-thread saturation on initial scene load.
  */
 function preloadNeighbors(viewpoint) {
   if (!viewpoint) return;
-  const neighborIds = new Set();
+  const conn = typeof navigator !== 'undefined' ? navigator.connection : null;
+  if (conn?.saveData) return;
 
-  if (viewpoint.connections) {
-    Object.values(viewpoint.connections).forEach(id => {
-      if (id) neighborIds.add(id);
-    });
-  }
+  const orderedIds = [];
+  const seen = new Set();
+  const addId = (id) => {
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      orderedIds.push(id);
+    }
+  };
 
+  // Prioritize forward direction, then arrow hotspots, then side/back exits
+  if (viewpoint.connections?.forward) addId(viewpoint.connections.forward);
   if (viewpoint.hotspots) {
-    viewpoint.hotspots.forEach(hs => {
-      if (hs.targetScene) neighborIds.add(hs.targetScene);
-    });
+    viewpoint.hotspots.forEach(hs => addId(hs.targetScene));
+  }
+  if (viewpoint.connections) {
+    Object.values(viewpoint.connections).forEach(addId);
   }
 
-  setTimeout(() => {
-    neighborIds.forEach(id => {
-      const nextVp = getViewpoint(id);
-      if (nextVp && nextVp.hasImage && nextVp.image && !textureCache.has(nextVp.image)) {
-        getOrLoadTexture(nextVp.image).catch(() => {});
+  const maxPreloads = (conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') ? 1 : orderedIds.length;
+  const urlsToPreload = [];
+  for (const id of orderedIds.slice(0, maxPreloads)) {
+    const nextVp = getViewpoint(id);
+    if (nextVp && nextVp.hasImage && nextVp.image && !textureCache.has(nextVp.image)) {
+      urlsToPreload.push(nextVp.image);
+    }
+  }
+  if (urlsToPreload.length === 0) return;
+
+  const sessionToken = activeLoadToken;
+  const schedule = typeof requestIdleCallback === 'function'
+    ? (fn) => requestIdleCallback(fn, { timeout: 600 })
+    : (fn) => setTimeout(fn, 350);
+
+  schedule(async () => {
+    for (const url of urlsToPreload) {
+      if (activeLoadToken !== sessionToken || !isTourActive) break;
+      try {
+        await getOrLoadTexture(url, 'low');
+      } catch {
+        // Ignore background preload failure
       }
-    });
-  }, 30);
+    }
+  });
 }
 
 /**
@@ -1438,17 +1556,16 @@ function applySceneTexture(texture, viewpoint, arrivalHeading = null) {
  * Load a specific viewpoint with instant cache delivery, blurred loading skeleton curtain,
  * and smooth crossfades
  */
-export function loadScene(sceneId, arrivalHeading = null) {
+export async function loadScene(sceneId, arrivalHeading = null) {
   const targetViewpoint = getViewpoint(sceneId);
   if (!targetViewpoint) {
     console.error(`[Navigation] Viewpoint with id "${sceneId}" not found.`);
     return;
   }
 
-  // Ensure section aligns
+  // Ensure section aligns without triggering an extra intermediate scene fetch
   if (targetViewpoint.section !== currentSection) {
-    currentSection = targetViewpoint.section;
-    renderSceneQuickBar();
+    setExperienceSection(targetViewpoint.section, true);
   }
 
   currentSceneId = sceneId;
@@ -1505,18 +1622,23 @@ export function loadScene(sceneId, arrivalHeading = null) {
     if (webglCanvas) webglCanvas.classList.remove('blurred');
 
     const imageUrl = targetViewpoint.image;
-    const isCached = textureCache.has(imageUrl);
+    const isCached = textureCache.has(imageUrl) && !!renderer;
     const thisLoadToken = ++activeLoadToken;
 
-    // Fast-path: If texture is already cached in memory, apply INSTANTLY (0 ms latency, no loader)
+    // Fast-path: If texture & WebGL viewer are already ready in memory, swap INSTANTLY
     if (isCached) {
       if (loaderTimeout) { clearTimeout(loaderTimeout); loaderTimeout = null; }
       showLoader(false);
       if (loaderCurtain) loaderCurtain.classList.remove('active');
       applySceneTexture(textureCache.get(imageUrl), targetViewpoint, arrivalHeading);
+      startRenderLoop();
       preloadNeighbors(targetViewpoint);
       return;
     }
+
+    // Start panorama download/decode IN PARALLEL with Three.js initialization (zero waterfall!)
+    const texPromise = getOrLoadTexture(imageUrl, 'high');
+    const viewerPromise = ensureThreeViewer();
 
     // Clear previous hotspots immediately so old arrows don't linger while new scene loads
     const hotspotsContainer = document.getElementById('hotspots-overlay');
@@ -1544,14 +1666,15 @@ export function loadScene(sceneId, arrivalHeading = null) {
       }
     }, 250);
 
-    getOrLoadTexture(imageUrl)
-      .then((texture) => {
+    Promise.all([texPromise, viewerPromise])
+      .then(([texture]) => {
         if (activeLoadToken !== thisLoadToken) return;
         if (loaderTimeout) { clearTimeout(loaderTimeout); loaderTimeout = null; }
         showLoader(false);
 
         // Apply texture and camera heading alignment
         applySceneTexture(texture, targetViewpoint, arrivalHeading);
+        startRenderLoop();
         preloadNeighbors(targetViewpoint);
 
         // Crossfade to new 360 node only once high-res texture is fully loaded
@@ -1571,6 +1694,7 @@ export function loadScene(sceneId, arrivalHeading = null) {
       });
   } else {
     // Pending Panorama state (e.g. campus location awaiting photography)
+    await ensureThreeViewer();
     if (loaderTimeout) { clearTimeout(loaderTimeout); loaderTimeout = null; }
     showLoader(false);
     if (loaderCurtain) {
@@ -1701,6 +1825,7 @@ function renderHotspots() {
 }
 
 function updateHotspotsPosition() {
+  if (!THREE || !camera) return;
   const viewpoint = getViewpoint(currentSceneId);
   if (!viewpoint || !viewpoint.hotspots) return;
 
@@ -1845,7 +1970,11 @@ function onWindowResize() {
 }
 
 function animate() {
-  requestAnimationFrame(animate);
+  if (!isTourActive || !renderer || !scene || !camera || !THREE) {
+    animationFrameId = null;
+    return;
+  }
+  animationFrameId = requestAnimationFrame(animate);
 
   if (!isUserInteracting) {
     // Street View momentum with 0.94 friction decay
@@ -2284,11 +2413,7 @@ function setupEventListeners() {
     });
   });
 
-  document.getElementById('form-booking')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    closeModal('modal-booking');
-    showToast('🎉 Visit Appointment Received! We will email your confirmation shortly.');
-  });
+  document.getElementById('form-booking')?.addEventListener('submit', submitBookingAppointment);
 
   // Keyboard Navigation
   window.addEventListener('keydown', (e) => {
@@ -2316,9 +2441,173 @@ function setupEventListeners() {
 
 // Expose scene navigation helper for testing & external controls
 
+function buildBookingMailtoUrl({ name, email, phone, visitDate }) {
+  const subject = `College Tour Appointment - ${name} (${visitDate})`;
+  const bodyLines = [
+    'Hello GNDECB Visit Coordinator,',
+    '',
+    'New College Tour appointment request:',
+    `Name: ${name}`,
+    `Email: ${email}`,
+    phone ? `Phone: ${phone}` : null,
+    'Tour Preference: College Tour',
+    `Preferred Date: ${visitDate}`
+  ].filter(Boolean);
+  return `mailto:${BOOKING_TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+}
+
+async function fetchJsonWithTimeout(url, options, timeoutMs = 5000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    const ct = res.headers.get('content-type') || '';
+    const data = ct.includes('application/json') ? await res.json().catch(() => ({})) : {};
+    return { res, data };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function submitBookingAppointment(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('booking-name')?.value?.trim() || '';
+  const email = document.getElementById('booking-email')?.value?.trim() || '';
+  const phone = document.getElementById('booking-phone')?.value?.trim() || '';
+  const tourPreference = 'College Tour';
+  const visitDate = document.getElementById('booking-date')?.value || '';
+
+  const statusEl = document.getElementById('booking-status');
+  const fallbackBtn = document.getElementById('booking-mailto-fallback');
+  const submitBtn = document.getElementById('btn-booking-submit');
+  const submitSpan = submitBtn?.querySelector('span');
+  const setStatus = (type, msg) => {
+    if (!statusEl) return;
+    statusEl.className = `booking-status visible ${type}`;
+    statusEl.textContent = msg;
+  };
+
+  if (fallbackBtn) {
+    fallbackBtn.href = buildBookingMailtoUrl({ name, email, phone, visitDate });
+    fallbackBtn.classList.remove('visible');
+  }
+
+  setStatus('info', `Sending College Tour request to ${BOOKING_TARGET_EMAIL}...`);
+  if (submitBtn) submitBtn.disabled = true;
+  if (submitSpan) submitSpan.textContent = 'Sending Request...';
+
+  try {
+    // 1. Web3Forms static client relay (fast, direct to khalsas791@gmail.com when configured)
+    if (WEB3FORMS_ACCESS_KEY) {
+      const { res, data } = await fetchJsonWithTimeout('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New College Tour Booking: ${name} (${visitDate})`,
+          from_name: name,
+          replyto: email,
+          name,
+          email,
+          phone: phone || 'Not provided',
+          tour_preference: tourPreference,
+          visit_date: visitDate,
+          botcheck: false
+        })
+      }, 8000);
+      if (res.ok && data?.success) {
+        setStatus('success', `✅ Appointment emailed to ${BOOKING_TARGET_EMAIL}!`);
+        showToast(`✅ College Tour request sent to ${BOOKING_TARGET_EMAIL}`);
+        document.getElementById('form-booking')?.reset();
+        return;
+      }
+    }
+
+    // 2. Vercel Serverless Email API (/api/book-visit when deployed with RESEND_API_KEY)
+    const isLocalStaticPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (!isLocalStaticPreview) {
+      try {
+        const { res, data } = await fetchJsonWithTimeout('/api/book-visit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email, phone, tourPreference, visitDate })
+        }, 3500);
+        if (res.ok && data?.ok) {
+          setStatus('success', `✅ Appointment emailed to ${BOOKING_TARGET_EMAIL}!`);
+          showToast(`✅ College Tour request sent to ${BOOKING_TARGET_EMAIL}`);
+          document.getElementById('form-booking')?.reset();
+          return;
+        }
+      } catch {
+        // Ignore on static preview hosts without /api serverless runtime
+      }
+    }
+
+    // 3. FormSubmit AJAX fallback (direct email relay when reachable & activated)
+    const { res: fsRes, data: fsData } = await fetchJsonWithTimeout(`https://formsubmit.co/ajax/${BOOKING_TARGET_EMAIL}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name,
+        email,
+        phone: phone || 'Not provided',
+        tour_preference: tourPreference,
+        visit_date: visitDate,
+        _subject: `New College Tour Booking: ${name} (${visitDate})`,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    }, 5000);
+
+    if (fsRes.ok && (fsData?.success === true || fsData?.success === 'true')) {
+      setStatus('success', `✅ Appointment request emailed to ${BOOKING_TARGET_EMAIL}!`);
+      showToast(`✅ College Tour request sent to ${BOOKING_TARGET_EMAIL}`);
+      document.getElementById('form-booking')?.reset();
+      return;
+    }
+
+    if (String(fsData?.message || '').toLowerCase().includes('activat')) {
+      setStatus('warn', `Activation email sent to ${BOOKING_TARGET_EMAIL}. Click "Activate Form" in Gmail once, or use the direct email button below right now:`);
+      fallbackBtn?.classList.add('visible');
+      return;
+    }
+
+    throw new Error(fsData?.message || 'Email relay unavailable');
+  } catch {
+    setStatus('warn', `Direct background relay is unavailable here until Web3Forms/Resend is activated. Tap below to send directly to ${BOOKING_TARGET_EMAIL} via your email app:`);
+    fallbackBtn?.classList.add('visible');
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+    if (submitSpan) submitSpan.textContent = 'Confirm Visit Appointment';
+  }
+}
+
 // ============================================================================
 // PORTAL & TOUR NAVIGATION CONTROLLERS
 // ============================================================================
+
+function schedulePortalWarmup() {
+  if (warmupScheduled) return;
+  const conn = typeof navigator !== 'undefined' ? navigator.connection : null;
+  if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') return;
+  warmupScheduled = true;
+
+  const runWarmup = () => {
+    loadThreeModule().catch(() => {});
+    const defaultVp = getViewpoint(currentSceneId);
+    if (defaultVp?.hasImage && defaultVp.image) {
+      loadDecodedImage(defaultVp.image, 'low').catch(() => {});
+    }
+  };
+
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(runWarmup, { timeout: 2000 });
+  } else {
+    setTimeout(runWarmup, 1200);
+  }
+}
 
 /**
  * Switch from Starting Homepage to 360° Tour Viewer
@@ -2332,21 +2621,25 @@ function openTourViewer(targetSceneId = null, section = null) {
     landingPortal.classList.add('hidden');
   }
   tourViewer.classList.remove('hidden');
+  isTourActive = true;
 
   const effectiveSection = targetSceneId ? getSectionForScene(targetSceneId) : section;
   if (effectiveSection && effectiveSection !== currentSection) {
-    setExperienceSection(effectiveSection);
+    setExperienceSection(effectiveSection, true);
   }
-  if (targetSceneId && targetSceneId !== currentSceneId) {
-    loadScene(targetSceneId);
-  }
+
+  const sceneToLoad = targetSceneId || (effectiveSection === 'campus' ? lastVisitedCampusScene : currentSceneId);
 
   // Always start in crisp full zoom-out view across mobile and desktop
   targetFov = getSystemZoomOutFov();
   fov = targetFov;
 
-  // Trigger resize to ensure WebGL canvas matches viewport
-  onWindowResize();
+  loadScene(sceneToLoad).then(() => {
+    if (isTourActive) {
+      onWindowResize();
+      startRenderLoop();
+    }
+  });
 
   // Update hash
   if (targetSceneId) {
@@ -2364,9 +2657,13 @@ function openLandingPortal(updateHash = true) {
   const tourViewer = document.getElementById('tour-viewer');
   if (!landingPortal) return;
 
+  isTourActive = false;
+  stopRenderLoop();
+
   tourViewer?.classList.add('hidden');
   landingPortal.classList.remove('hidden');
   landingPortal.scrollTo({ top: 0, behavior: 'smooth' });
+  schedulePortalWarmup();
 
   if (updateHash) {
     window.location.hash = '#home';
@@ -2391,6 +2688,13 @@ function handleInitialRoute() {
  * Setup event listeners for the starting portal & header navigation
  */
 function setupPortalEventListeners() {
+  const triggerWarmup = () => schedulePortalWarmup();
+  ['btn-nav-start-tour', 'btn-hero-start-nav', 'btn-nav-mobile-pill'].forEach(id => {
+    const el = document.getElementById(id);
+    el?.addEventListener('pointerenter', triggerWarmup, { once: true, passive: true });
+    el?.addEventListener('touchstart', triggerWarmup, { once: true, passive: true });
+  });
+
   // START NAVIGATION buttons
   document.getElementById('btn-nav-start-tour')?.addEventListener('click', () => openTourViewer());
   document.getElementById('btn-hero-start-nav')?.addEventListener('click', () => openTourViewer());
