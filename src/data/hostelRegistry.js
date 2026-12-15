@@ -4433,7 +4433,7 @@ export const HOSTEL_VIEWPOINTS = {
     hotspots: [
       {
         lon: 0,
-        lat: -10,
+        lat: -3,
         type: 'arrow',
         arrowDir: 'forward',
         title: '2nd Floor Left Corridor',
@@ -4441,8 +4441,8 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'mb_2f_left_corridor'
       },
       {
-        lon: 340,
-        lat: -10,
+        lon: 337,
+        lat: -16,
         type: 'arrow',
         arrowDir: 'left',
         title: 'MBA HOD Office',
