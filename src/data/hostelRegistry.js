@@ -124,7 +124,7 @@ export const HOSTEL_IMAGES = Object.freeze({
   mb1fWayToEeeFromMba: '/mb_1f_way_to_eee_from_mba.webp',
   mb2fLeft: '/mb_2f_left.webp',
   mb2fLeftCorridor: '/mb_2f_left_corridor.webp',
-  mb2fMbaHod: '/mb_2f_mba_hod.webp',
+  mb2fMbaHod: '/mb_2f_mba_hod.webp?v=2',
   mb2fMbaStaff: '/mb_2f_mba_staff.webp',
   mb2fRight: '/mb_2f_right.webp',
   mb2fEceHod: '/mb_2f_ece_hod.webp',
@@ -4500,7 +4500,8 @@ export const HOSTEL_VIEWPOINTS = {
     minimapPos: { top: '35%', left: '30%' },
     connections: {
       forward: 'mb_2f_ece_hod',
-      back: 'mb_2f_way_to_ece_lab',
+      back: 'mb_2f_left',
+      left: 'mb_2f_left',
       right: 'mb_2f_way_to_ece_lab'
     },
     hotspots: [
@@ -4512,6 +4513,15 @@ export const HOSTEL_VIEWPOINTS = {
         title: 'Way to E&CE HOD Office',
         subtitle: 'Advance along 2nd Floor balcony corridor towards Department of E&CE',
         targetScene: 'mb_2f_ece_hod'
+      },
+      {
+        lon: 266,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'forward',
+        title: '2nd Floor Left Side Corridor',
+        subtitle: 'Return to 2nd Floor Left Side Landing & Stairwell',
+        targetScene: 'mb_2f_left'
       },
       {
         lon: 180,
@@ -4537,19 +4547,19 @@ export const HOSTEL_VIEWPOINTS = {
     breadcrumb: ['Main Block', '2nd Floor', 'MBA HOD Office'],
     minimapPos: { top: '34%', left: '28%' },
     connections: {
-      back: 'mb_2f_left_corridor',
-      forward: 'mb_2f_left_corridor',
-      left: 'mb_2f_left_corridor'
+      back: 'mb_2f_left',
+      forward: 'mb_2f_left',
+      left: 'mb_2f_left'
     },
     hotspots: [
       {
-        lon: 82,
-        lat: -10,
+        lon: 72,
+        lat: -12,
         type: 'arrow',
         arrowDir: 'forward',
-        title: '2nd Floor Left Side Corridor',
+        title: '2nd Floor — Left Side Corridor',
         subtitle: 'Exit back to 2nd Floor Left Side Corridor',
-        targetScene: 'mb_2f_left_corridor'
+        targetScene: 'mb_2f_left'
       },
       {
         lon: 138,
