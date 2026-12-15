@@ -4432,8 +4432,8 @@ export const HOSTEL_VIEWPOINTS = {
     },
     hotspots: [
       {
-        lon: 0,
-        lat: -3,
+        lon: 342,
+        lat: -5,
         type: 'arrow',
         arrowDir: 'forward',
         title: '2nd Floor Left Corridor',
@@ -4441,8 +4441,8 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'mb_2f_left_corridor'
       },
       {
-        lon: 337,
-        lat: -16,
+        lon: 175,
+        lat: 5,
         type: 'arrow',
         arrowDir: 'left',
         title: 'MBA HOD Office',
@@ -4794,7 +4794,7 @@ export const HOSTEL_VIEWPOINTS = {
     },
     hotspots: [
       {
-        lon: 68,
+        lon: 278,
         lat: -10,
         type: 'arrow',
         arrowDir: 'forward',
@@ -4812,7 +4812,7 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'mb_2f_ece_lab_left'
       },
       {
-        lon: 278,
+        lon: 68,
         lat: -10,
         type: 'arrow',
         arrowDir: 'forward',
