@@ -2339,8 +2339,8 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'main_campus_lane'
       },
       {
-        lon: 80,
-        lat: -10,
+        lon: 64,
+        lat: -2,
         type: 'arrow',
         arrowDir: 'forward',
         title: 'Ascend to 1st Floor (Left Side — MBA Block)',
@@ -2358,8 +2358,8 @@ export const HOSTEL_VIEWPOINTS = {
       },
 
       {
-        lon: 90,
-        lat: -10,
+        lon: 114,
+        lat: -11,
         type: 'arrow',
         arrowDir: 'forward',
         title: 'Way to CSE Lab',
