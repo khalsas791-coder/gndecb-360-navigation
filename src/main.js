@@ -1290,9 +1290,10 @@ function initThreeViewer() {
   // Pre-compile GLSL shader right away so first panorama swap has zero shader hitch
   renderer.compile(scene, camera);
 
-  canvas.addEventListener('pointerdown', onPointerDown);
+  const interactionRoot = document.getElementById('tour-viewer') || canvas;
+  interactionRoot.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('resize', onWindowResize);
-  canvas.addEventListener('wheel', onDocumentMouseWheel, { passive: false });
+  interactionRoot.addEventListener('wheel', onDocumentMouseWheel, { passive: false });
 
   if (isTourActive) {
     startRenderLoop();
@@ -1870,11 +1871,37 @@ function updateHotspotsPosition() {
 // ============================================================================
 // CAMERA CONTROLS & ANIMATION LOOP
 // ============================================================================
+const NON_DRAG_WIDGET_SELECTOR = [
+  '.header-nav',
+  '.compass-widget',
+  '.dpad-container',
+  '.dock-controls',
+  '.minimap-card',
+  '.hotspot-item',
+  '.mobile-place-sheet',
+  '.mobile-chips-bar',
+  '.mobile-right-rail',
+  '.modal-backdrop',
+  '.panorama-pending-overlay',
+  '.toast-container',
+  'button',
+  'a',
+  'input',
+  'select',
+  'textarea'
+].join(', ');
+
 function onPointerDown(event) {
+  if (!isTourActive || event.button > 0) return;
+  if (event.target?.closest?.(NON_DRAG_WIDGET_SELECTOR)) return;
+
   activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
   isUserInteracting = true;
   velocityLon = 0;
   velocityLat = 0;
+  if (event.pointerType === 'mouse') {
+    document.body.style.cursor = 'grabbing';
+  }
 
   if (activePointers.size === 1) {
     onPointerDownMouseX = event.clientX;
@@ -1906,8 +1933,10 @@ function onPointerMove(event) {
     const dx = event.clientX - lastPointerX;
     const dy = event.clientY - lastPointerY;
 
-    // Fast, responsive Street View pan sensitivity (0.32 on touch, 0.24 on mouse)
-    const dragSensitivity = event.pointerType === 'touch' ? 0.32 : 0.24;
+    // Responsive Street View pan sensitivity across the full PC & touch screen (scales gently with zoom FOV)
+    const dragSensitivity = event.pointerType === 'touch'
+      ? 0.32
+      : 0.26 * Math.max(0.45, Math.min(1.25, fov / 100));
 
     // Calculate angular velocity (degrees/ms) for smooth momentum release
     velocityLon = -(dx * dragSensitivity) / dt;
@@ -1918,7 +1947,7 @@ function onPointerMove(event) {
     lastPointerTime = now;
 
     targetLon = (onPointerDownMouseX - event.clientX) * dragSensitivity + onPointerDownLon;
-    targetLat = (event.clientY - onPointerDownMouseY) * dragSensitivity + onPointerDownLat;
+    targetLat = Math.max(-85, Math.min(85, (event.clientY - onPointerDownMouseY) * dragSensitivity + onPointerDownLat));
   } else if (activePointers.size === 2 && initialPinchDistance) {
     // Multi-touch pinch-to-zoom calculation
     const pts = Array.from(activePointers.values());
@@ -1936,6 +1965,7 @@ function onPointerUp(event) {
   if (activePointers.size === 0) {
     isUserInteracting = false;
     initialPinchDistance = null;
+    document.body.style.cursor = '';
     document.removeEventListener('pointermove', onPointerMove);
     document.removeEventListener('pointerup', onPointerUp);
     document.removeEventListener('pointercancel', onPointerUp);
@@ -1959,7 +1989,15 @@ function onPointerUp(event) {
 }
 
 function onDocumentMouseWheel(event) {
+  if (!isTourActive) return;
+  if (event.target?.closest?.('.modal-backdrop.active, .scene-switcher, .search-results, .drawer-content')) return;
   event.preventDefault();
+  // Support horizontal PC trackpad panning cleanly alongside scroll-wheel zoom
+  if (!event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.4) {
+    targetLon += event.deltaX * 0.18;
+    dirtyRenderFrames = Math.max(dirtyRenderFrames, 4);
+    return;
+  }
   setTargetFov(targetFov + event.deltaY * 0.05, true);
 }
 

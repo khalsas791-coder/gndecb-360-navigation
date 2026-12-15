@@ -219,7 +219,7 @@ body, html {
   to { transform: rotate(360deg); }
 }
 
-/* Overlay Container */
+/* Overlay Container: passes pointer events cleanly through empty screen areas to the 360° viewer */
 .ui-overlay {
   position: absolute;
   inset: 0;
@@ -231,7 +231,14 @@ body, html {
   padding: 1.25rem;
 }
 
-.ui-overlay * {
+.ui-overlay .header-nav,
+.ui-overlay .compass-widget,
+.ui-overlay .dpad-container,
+.ui-overlay .dock-controls,
+.ui-overlay .minimap-card,
+.ui-overlay .mobile-chips-bar .gmap-chip,
+.ui-overlay .mobile-right-rail button,
+.ui-overlay .mobile-place-sheet {
   pointer-events: auto;
 }
 
@@ -838,6 +845,7 @@ body, html {
   gap: 1rem;
   position: relative;
   width: 100%;
+  pointer-events: none;
 }
 
 .dock-controls {
