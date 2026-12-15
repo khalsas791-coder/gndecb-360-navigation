@@ -33,6 +33,7 @@ let threeModulePromise = null;
 let threeViewerPromise = null;
 let animationFrameId = null;
 let isTourActive = false;
+let dirtyRenderFrames = 6;
 let warmupScheduled = false;
 
 const MAX_CACHED_TEXTURES = 12;
@@ -1125,8 +1126,12 @@ function initApp() {
 // ============================================================================
 function getOptimalPixelRatio() {
   const dpr = typeof window !== 'undefined' ? (window.devicePixelRatio || 1) : 1;
-  // Native crisp Retina up to 3.0x on phones, and 1.75x supersampling on 1x displays/emulators
-  return dpr >= 1.5 ? Math.min(dpr, 3.0) : Math.min(2.0, dpr * 1.75);
+  const isDesktop = typeof window !== 'undefined' && window.innerWidth > 768;
+  // Balanced pixel density: crisp 1.25x-1.5x on PC for instant GPU response, up to 2.0x on mobile Retina
+  if (isDesktop) {
+    return Math.min(Math.max(dpr, 1.25), 1.5);
+  }
+  return Math.min(dpr, 2.0);
 }
 
 function createPanoramaMaterial() {
@@ -1242,6 +1247,7 @@ async function ensureThreeViewer() {
 }
 
 function startRenderLoop() {
+  dirtyRenderFrames = Math.max(dirtyRenderFrames, 6);
   if (!isTourActive || animationFrameId !== null || !renderer || !scene || !camera) return;
   animationFrameId = requestAnimationFrame(animate);
 }
@@ -1261,8 +1267,8 @@ function initThreeViewer() {
   camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight, 1, 1100);
   camera.target = new THREE.Vector3(0, 0, 0);
 
-  // High-fidelity sphere geometry: 144 x 108 segments eliminates geometric polygon distortion
-  const geometry = new THREE.SphereGeometry(500, 144, 108);
+  // Smooth high-performance sphere geometry (96 x 64 segments = crisp geometry, 2.5x lighter vertex load on PC iGPUs)
+  const geometry = new THREE.SphereGeometry(500, 96, 64);
   geometry.scale(-1, 1, 1); // Invert sphere so texture displays on inner surface
 
   // Google Street View sharpness shader: trilinear mipmaps + negative LOD bias + CAS sharpening
@@ -1270,17 +1276,19 @@ function initThreeViewer() {
   sphereMesh = new THREE.Mesh(geometry, panoramaMaterial);
   scene.add(sphereMesh);
 
-  // WebGL Renderer configured for high-performance and crisp Retina/supersampled pixel ratio
+  // Fast swap-chain presentation (preserveDrawingBuffer: false; snapshots render synchronously on demand)
   renderer = new THREE.WebGLRenderer({
     canvas: canvas,
     antialias: true,
     powerPreference: 'high-performance',
-    preserveDrawingBuffer: true
+    preserveDrawingBuffer: false
   });
   renderer.setPixelRatio(getOptimalPixelRatio());
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
+  // Pre-compile GLSL shader right away so first panorama swap has zero shader hitch
+  renderer.compile(scene, camera);
 
   canvas.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('resize', onWindowResize);
@@ -1644,27 +1652,24 @@ export async function loadScene(sceneId, arrivalHeading = null) {
     const hotspotsContainer = document.getElementById('hotspots-overlay');
     if (hotspotsContainer) hotspotsContainer.innerHTML = '';
 
-    // Show dark, blurred CSS background skeleton of the image and centered spinner
-    if (loaderCurtain) {
-      if (loaderCurtainBg) {
-        loaderCurtainBg.style.backgroundImage = `url("${imageUrl}")`;
-      }
-      if (loaderNodeLabel) {
-        loaderNodeLabel.textContent = targetViewpoint.name;
-      }
-      if (loaderNodeSub) {
-        loaderNodeSub.textContent = targetViewpoint.subtitle || 'High-Definition Panorama';
-      }
-      loaderCurtain.classList.add('active');
-    }
-
-    // Secondary status pill if loading takes longer than 250ms
+    // Only display loader curtain/spinner if loading takes longer than 140ms (prevents dark flicker on fast PC loads)
     if (loaderTimeout) clearTimeout(loaderTimeout);
     loaderTimeout = setTimeout(() => {
-      if (activeLoadToken === thisLoadToken) {
-        showLoader(true, `Loading 360° view for ${targetViewpoint.name}...`);
+      if (activeLoadToken !== thisLoadToken) return;
+      if (loaderCurtain) {
+        if (loaderCurtainBg) {
+          loaderCurtainBg.style.backgroundImage = `url("${imageUrl}")`;
+        }
+        if (loaderNodeLabel) {
+          loaderNodeLabel.textContent = targetViewpoint.name;
+        }
+        if (loaderNodeSub) {
+          loaderNodeSub.textContent = targetViewpoint.subtitle || 'High-Definition Panorama';
+        }
+        loaderCurtain.classList.add('active');
       }
-    }, 250);
+      showLoader(true, `Loading 360° view for ${targetViewpoint.name}...`);
+    }, 140);
 
     Promise.all([texPromise, viewerPromise])
       .then(([texture]) => {
@@ -1674,6 +1679,7 @@ export async function loadScene(sceneId, arrivalHeading = null) {
 
         // Apply texture and camera heading alignment
         applySceneTexture(texture, targetViewpoint, arrivalHeading);
+        dirtyRenderFrames = Math.max(dirtyRenderFrames, 6);
         startRenderLoop();
         preloadNeighbors(targetViewpoint);
 
@@ -1967,6 +1973,7 @@ function onWindowResize() {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(getOptimalPixelRatio());
   renderHotspots();
+  dirtyRenderFrames = Math.max(dirtyRenderFrames, 4);
 }
 
 function animate() {
@@ -2001,10 +2008,25 @@ function animate() {
   let diffLon = (targetLon - lon) % 360;
   if (diffLon > 180) diffLon -= 360;
   if (diffLon < -180) diffLon += 360;
-  lon += diffLon * 0.35;
+  const diffLat = targetLat - lat;
+  const diffFov = targetFov - fov;
 
-  lat += (targetLat - lat) * 0.35;
-  fov += (targetFov - fov) * 0.25;
+  const needsRender =
+    dirtyRenderFrames > 0 ||
+    isUserInteracting ||
+    isAutoRotating ||
+    velocityLon !== 0 ||
+    velocityLat !== 0 ||
+    Math.abs(diffLon) >= 0.005 ||
+    Math.abs(diffLat) >= 0.005 ||
+    Math.abs(diffFov) >= 0.005;
+
+  if (!needsRender) return;
+  if (dirtyRenderFrames > 0) dirtyRenderFrames--;
+
+  lon += Math.abs(diffLon) < 0.005 ? diffLon : diffLon * 0.35;
+  lat += Math.abs(diffLat) < 0.005 ? diffLat : diffLat * 0.35;
+  fov += Math.abs(diffFov) < 0.005 ? diffFov : diffFov * 0.25;
 
   lat = Math.max(-85, Math.min(85, lat));
 
@@ -2077,6 +2099,10 @@ function updateMinimapPin() {
 // SNAPSHOT, SEARCH & MODAL HELPERS
 // ============================================================================
 function captureSnapshot() {
+  if (!renderer || !scene || !camera) {
+    showToast('Viewer is still initializing...');
+    return;
+  }
   try {
     renderer.render(scene, camera);
     const dataUrl = renderer.domElement.toDataURL('image/png');
@@ -2417,6 +2443,13 @@ function setupEventListeners() {
 
   // Keyboard Navigation
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      ['modal-search', 'modal-booking', 'modal-help', 'modal-info', 'modal-welcome'].forEach(closeModal);
+      return;
+    }
+
+    if (!isTourActive) return;
+
     // Search shortcut: Ctrl+K or Cmd+K
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -2425,9 +2458,10 @@ function setupEventListeners() {
       return;
     }
 
-    if (e.key === 'Escape') {
-      ['modal-search', 'modal-booking', 'modal-help', 'modal-info', 'modal-welcome'].forEach(closeModal);
-    }
+    // Do not hijack W/A/S/D/+/- while typing in Search or Booking forms or while any modal is open
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+    if (document.querySelector('.modal-backdrop.active')) return;
 
     // Directional keys for 360 look
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') targetLon -= 12;
