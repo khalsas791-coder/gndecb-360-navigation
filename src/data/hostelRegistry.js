@@ -143,6 +143,8 @@ export const HOSTEL_IMAGES = Object.freeze({
   mb3fRight: '/mb_3f_right.webp',
   mb3fCsIcbHod: '/mb_3f_cs_icb_hod.webp',
   mb3fWayToIseHod1: '/mb_3f_way_to_ise_hod_1.webp',
+  mb3fWayToCseAimlIse: '/mb_3f_way_to_cse_aiml_ise.webp',
+  mb3fIseLab: '/mb_3f_ise_lab.webp',
   mb3fCseAimlLab: '/mb_3f_cse_aiml_lab.webp'
 });
 
@@ -5622,8 +5624,8 @@ export const HOSTEL_VIEWPOINTS = {
     connections: {
       down: 'mb_2f_right',
       back: 'mb_2f_right',
-      forward: 'mb_3f_way_to_cse_aiml',
-      right: 'mb_3f_way_to_cse_aiml',
+      forward: 'mb_3f_way_to_cse_aiml_ise',
+      right: 'mb_3f_way_to_cse_aiml_ise',
       left: 'mb_3f_cs_icb_hod'
     },
     hotspots: [
@@ -5641,9 +5643,9 @@ export const HOSTEL_VIEWPOINTS = {
         lat: -10,
         type: 'arrow',
         arrowDir: 'forward',
-        title: 'Way to CSE(AIML)',
-        subtitle: 'Advance into Department of Computer Science & Engineering (AI & ML)',
-        targetScene: 'mb_3f_way_to_cse_aiml'
+        title: 'Way to CSE(AIML) & ISE Department',
+        subtitle: 'Advance towards CSE (AI & ML) & Information Science wings',
+        targetScene: 'mb_3f_way_to_cse_aiml_ise'
       },
       {
         lon: 90,
@@ -5711,6 +5713,96 @@ export const HOSTEL_VIEWPOINTS = {
       }
     ]
   },
+  mb_3f_way_to_cse_aiml_ise: {
+    id: 'mb_3f_way_to_cse_aiml_ise',
+    section: 'hostel',
+    name: 'Way to CSE(AIML) & ISE Department',
+    subtitle: '3rd Floor Atrium Corridor — CSE (AI & ML) & Information Science Labs',
+    category: 'Main Academic Block',
+    image: HOSTEL_IMAGES.mb3fWayToCseAimlIse,
+    hasImage: true,
+    initialLon: 80,
+    floorLabel: 'CSE / ISE WAY',
+    breadcrumb: ['Main Block', '3rd Floor', 'Way to CSE(AIML) & ISE'],
+    minimapPos: { top: '38%', left: '36%' },
+    connections: {
+      back: 'mb_3f_right',
+      forward: 'mb_3f_ise_lab',
+      left: 'mb_3f_way_to_cse_aiml'
+    },
+    hotspots: [
+      {
+        lon: 45,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'forward',
+        title: 'Way to CSE(AIML) 1',
+        subtitle: 'Department of CSE (AI & ML) Atrium',
+        targetScene: 'mb_3f_way_to_cse_aiml'
+      },
+      {
+        lon: 108,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'forward',
+        title: 'ISE Lab',
+        subtitle: 'Enter Information Science & Engineering Laboratory',
+        targetScene: 'mb_3f_ise_lab'
+      },
+      {
+        lon: 292,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'back',
+        title: 'Return to 3rd Floor Corridor (Right Side)',
+        subtitle: 'Walk back to 3rd Floor right balcony corridor & stairwell',
+        targetScene: 'mb_3f_right'
+      },
+      {
+        lon: 215,
+        lat: -6,
+        type: 'info',
+        title: 'CSE(AIML) & ISE Department Wing',
+        subtitle: '3rd Floor Academic & Laboratory Junction',
+        info: 'Corridor junction connecting the 3rd Floor Right Side Wing to the Information Science & Engineering (ISE) Computing Lab and the CSE (AI & ML) Atrium.'
+      }
+    ]
+  },
+  mb_3f_ise_lab: {
+    id: 'mb_3f_ise_lab',
+    section: 'hostel',
+    name: 'ISE Lab',
+    subtitle: 'Department of Information Science & Engineering — Computing Laboratory',
+    category: 'Main Academic Block',
+    image: HOSTEL_IMAGES.mb3fIseLab,
+    hasImage: true,
+    initialLon: 180,
+    floorLabel: 'ISE LAB',
+    breadcrumb: ['Main Block', '3rd Floor', 'ISE Lab'],
+    minimapPos: { top: '39%', left: '36%' },
+    connections: {
+      back: 'mb_3f_way_to_cse_aiml_ise'
+    },
+    hotspots: [
+      {
+        lon: 105,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'back',
+        title: 'Exit to Way to CSE(AIML) & ISE Department',
+        subtitle: 'Return to 3rd Floor ISE & CSE(AIML) corridor',
+        targetScene: 'mb_3f_way_to_cse_aiml_ise'
+      },
+      {
+        lon: 180,
+        lat: -6,
+        type: 'info',
+        title: 'ISE Computing Laboratory',
+        subtitle: 'Department of Information Science & Engineering',
+        info: 'Full-scale computing and software engineering laboratory equipped with dual-aisle student workstations, instructional displays, and coursework systems.'
+      }
+    ]
+  },
   mb_3f_way_to_cse_aiml: {
     id: 'mb_3f_way_to_cse_aiml',
     section: 'hostel',
@@ -5724,8 +5816,8 @@ export const HOSTEL_VIEWPOINTS = {
     breadcrumb: ['Main Block', '3rd Floor', 'Way to CSE(AIML) 1'],
     minimapPos: { top: '39%', left: '35%' },
     connections: {
-      back: 'mb_3f_right',
-      down: 'mb_3f_right',
+      back: 'mb_3f_way_to_cse_aiml_ise',
+      down: 'mb_3f_way_to_cse_aiml_ise',
       forward: 'mb_3f_cse_aiml_hod',
       left: 'mb_3f_aiml_staff',
       right: 'mb_3f_cse_aiml_lab'
@@ -5754,9 +5846,9 @@ export const HOSTEL_VIEWPOINTS = {
         lat: -12,
         type: 'arrow',
         arrowDir: 'back',
-        title: 'Return to 3rd Floor Corridor (Right Side)',
-        subtitle: 'Walk back to 3rd Floor right balcony corridor & stairwell',
-        targetScene: 'mb_3f_right'
+        title: 'Return to Way to CSE(AIML) & ISE Department',
+        subtitle: 'Walk back to 3rd Floor ISE Lab & CSE(AIML) corridor',
+        targetScene: 'mb_3f_way_to_cse_aiml_ise'
       },
       {
         lon: 330,
