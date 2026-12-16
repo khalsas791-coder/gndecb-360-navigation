@@ -30,6 +30,8 @@ export const HOSTEL_IMAGES = Object.freeze({
   firstYearGentsStaffRoom: '/1st_year_gents_staff_room.webp',
   wayToStudentSectionMainBlock: '/way_to_student_section_main_block.webp',
   wayToCentralLibrary: '/way_to_central_library.webp',
+  wayToAdministrativeBlock: '/way_to_administrative_block.webp',
+  administrativeBlock: '/administrative_block.webp',
   moveToLibrary: '/move_to_library.webp',
   firstFloorLibrary: '/first_floor_library.webp',
   secondFloorLibrary: '/second_floor_library.webp',
@@ -900,7 +902,8 @@ export const HOSTEL_VIEWPOINTS = {
     minimapPos: { top: '47%', left: '48%' },
     connections: {
       forward: 'move_to_library',
-      back: 'way_to_student_section_main_block'
+      back: 'way_to_student_section_main_block',
+      left: 'way_to_administrative_block'
     },
     hotspots: [
       {
@@ -911,6 +914,15 @@ export const HOSTEL_VIEWPOINTS = {
         title: 'Move to Library',
         subtitle: 'Enter Library & Information Center foyer & staircase',
         targetScene: 'move_to_library'
+      },
+      {
+        lon: 15,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'forward',
+        title: 'Way to Administrative Block',
+        subtitle: 'Walk along left promenade towards Administrative Block portico',
+        targetScene: 'way_to_administrative_block'
       },
       {
         lon: 315,
@@ -1045,6 +1057,86 @@ export const HOSTEL_VIEWPOINTS = {
         title: 'Central Library - 2nd Floor Study Hall',
         subtitle: 'Quiet Study Space & Reference Desks',
         info: 'Expansive, illuminated reading and study hall equipped with individual study desks and academic archives.'
+      }
+    ]
+  },
+  way_to_administrative_block: {
+    id: 'way_to_administrative_block',
+    section: 'hostel',
+    name: 'Way to Administrative Block',
+    subtitle: 'Central Arched Portico & Glass Entrance — Administrative Block',
+    category: 'Campus & Academic',
+    image: HOSTEL_IMAGES.wayToAdministrativeBlock,
+    hasImage: true,
+    initialLon: 0,
+    floorLabel: 'WAY ADMIN',
+    breadcrumb: ['Hostel', 'Campus', 'Way to Administrative Block'],
+    minimapPos: { top: '42%', left: '42%' },
+    connections: {
+      forward: 'administrative_block',
+      back: 'way_to_central_library'
+    },
+    hotspots: [
+      {
+        lon: 0,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'forward',
+        title: 'Administrative Block',
+        subtitle: 'Enter Central Administrative Block Foyer & Reception',
+        targetScene: 'administrative_block'
+      },
+      {
+        lon: 180,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'back',
+        title: 'Return to Way to Central Library',
+        subtitle: 'Walk back across garden courtyard towards Central Library',
+        targetScene: 'way_to_central_library'
+      },
+      {
+        lon: 90,
+        lat: -6,
+        type: 'info',
+        title: 'Administrative Block Portico',
+        subtitle: 'Central Governance & Reception Approach',
+        info: 'Shaded arched colonnade and brick paver portico fronting the Central Administrative Block and inner landscaped lawn.'
+      }
+    ]
+  },
+  administrative_block: {
+    id: 'administrative_block',
+    section: 'hostel',
+    name: 'Administrative Block',
+    subtitle: 'Central Reception Foyer, Accounts & Principal Wing',
+    category: 'Campus & Academic',
+    image: HOSTEL_IMAGES.administrativeBlock,
+    hasImage: true,
+    initialLon: 275,
+    floorLabel: 'ADMIN BLOCK',
+    breadcrumb: ['Hostel', 'Campus', 'Administrative Block'],
+    minimapPos: { top: '40%', left: '39%' },
+    connections: {
+      back: 'way_to_administrative_block'
+    },
+    hotspots: [
+      {
+        lon: 180,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'back',
+        title: 'Exit to Way to Administrative Block',
+        subtitle: 'Walk back outside to Administrative Block Portico',
+        targetScene: 'way_to_administrative_block'
+      },
+      {
+        lon: 275,
+        lat: -6,
+        type: 'info',
+        title: 'Administrative Block Foyer & Offices',
+        subtitle: 'Executive Reception, Academic & Student Records',
+        info: 'Central marble reception foyer housing administrative counters, institutional noticeboards, trophy showcase, and executive offices.'
       }
     ]
   },
@@ -3887,7 +3979,7 @@ export const HOSTEL_VIEWPOINTS = {
     },
     hotspots: [
       {
-        lon: 0,
+        lon: 180,
         lat: 5,
         type: 'arrow',
         arrowDir: 'forward',
@@ -5557,7 +5649,7 @@ export const HOSTEL_VIEWPOINTS = {
         lon: 90,
         lat: -10,
         type: 'arrow',
-        arrowDir: 'left',
+        arrowDir: 'forward',
         title: 'CS(ICB) HOD Room',
         subtitle: 'Enter Department of Computer Science & Engineering (ICB) HOD Chamber',
         targetScene: 'mb_3f_cs_icb_hod'
