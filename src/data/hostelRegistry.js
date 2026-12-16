@@ -5188,17 +5188,17 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'mb_3f_ise_staff'
       },
       {
-        lon: 105,
-        lat: -10,
+        lon: 180,
+        lat: -6,
         type: 'arrow',
-        arrowDir: 'right',
+        arrowDir: 'forward',
         title: 'Return to 3rd Floor Left Corridor',
         subtitle: 'Walk back to 3rd Floor Left Side Corridor & Stairwell',
         targetScene: 'mb_3f_left'
       },
       {
         lon: 180,
-        lat: -6,
+        lat: 10,
         type: 'info',
         title: '3rd Floor Academic Wing Promenade',
         subtitle: 'Connecting Data Science & Information Science Wings',
@@ -5219,27 +5219,17 @@ export const HOSTEL_VIEWPOINTS = {
     breadcrumb: ['Main Block', '3rd Floor', 'ISE HOD Office'],
     minimapPos: { top: '37%', left: '31%' },
     connections: {
-      back: 'mb_3f_way_to_ise_hod_1',
-      right: 'mb_3f_ise_staff'
+      back: 'mb_3f_way_to_ise_hod_1'
     },
     hotspots: [
       {
-        lon: 0,
-        lat: -12,
+        lon: 115,
+        lat: -10,
         type: 'arrow',
         arrowDir: 'back',
         title: 'Return to Way to ISE HOD Office 1',
         subtitle: 'Walk back towards 3rd Floor Left Side Corridor',
         targetScene: 'mb_3f_way_to_ise_hod_1'
-      },
-      {
-        lon: 115,
-        lat: -10,
-        type: 'arrow',
-        arrowDir: 'right',
-        title: 'ISE Staff Room',
-        subtitle: 'Faculty Workstations & Information Science Staff',
-        targetScene: 'mb_3f_ise_staff'
       },
       {
         lon: 180,
@@ -5264,20 +5254,11 @@ export const HOSTEL_VIEWPOINTS = {
     breadcrumb: ['Main Block', '3rd Floor', 'ISE Staff Room'],
     minimapPos: { top: '37%', left: '32%' },
     connections: {
-      back: 'mb_3f_ise_hod',
+      back: 'mb_3f_way_to_ise_hod_1',
       left: 'mb_3f_way_to_ise_hod_1',
       forward: 'mb_3f_way_to_aiml_hod'
     },
     hotspots: [
-      {
-        lon: 270,
-        lat: -12,
-        type: 'arrow',
-        arrowDir: 'back',
-        title: 'Exit to ISE HOD Corridor',
-        subtitle: 'Return to ISE HOD Office entrance corridor',
-        targetScene: 'mb_3f_ise_hod'
-      },
       {
         lon: 310,
         lat: -12,
