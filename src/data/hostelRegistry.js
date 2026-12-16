@@ -115,6 +115,8 @@ export const HOSTEL_IMAGES = Object.freeze({
   guruBhavanBeside: '/guru_bhavan_beside.webp',
   mb1fRight: '/mb_1f_right.webp',
   mb1fEeeRd: '/mb_1f_eee_rd.webp',
+  mb1fPlacementConf: '/mb_1f_placement_conf.webp',
+  mb1fPlacementHead: '/mb_1f_placement_head.webp',
   mb1fWayToEeeHod1: '/mb_1f_way_to_eee_hod_1.webp',
   mb1fWayToEeeHod2: '/mb_1f_way_to_eee_hod_2.webp',
   mb1fWayToEeeHod3: '/mb_1f_way_to_eee_hod_3.webp',
@@ -3880,9 +3882,19 @@ export const HOSTEL_VIEWPOINTS = {
       down: 'main_block_0',
       left: 'main_block_0',
       right: 'mb_1f_way_to_eee_hod_1',
-      up: 'mb_2f_right'
+      up: 'mb_2f_right',
+      placement: 'mb_1f_placement_conf'
     },
     hotspots: [
+      {
+        lon: 0,
+        lat: 5,
+        type: 'arrow',
+        arrowDir: 'forward',
+        title: 'Placement Conference Room',
+        subtitle: 'Enter Training & Placement Conference Hall (1st Floor)',
+        targetScene: 'mb_1f_placement_conf'
+      },
       {
         lon: 0,
         lat: -12,
@@ -3961,6 +3973,86 @@ export const HOSTEL_VIEWPOINTS = {
         title: 'EEE Research & Development Center',
         subtitle: 'Department of Electrical & Electronics Engineering',
         info: 'Advanced research facility and faculty workstations dedicated to power systems, robotics, renewable energy simulations, and electronics project innovation.'
+      }
+    ]
+  },
+  mb_1f_placement_conf: {
+    id: 'mb_1f_placement_conf',
+    section: 'hostel',
+    name: 'Placement Conference Room',
+    subtitle: 'Training & Placement Cell — Conference & Briefing Hall (1st Floor)',
+    category: 'Main Academic Block',
+    image: HOSTEL_IMAGES.mb1fPlacementConf,
+    hasImage: true,
+    initialLon: 125,
+    floorLabel: 'PLACEMENT CONF',
+    breadcrumb: ['Main Block', '1st Floor', 'Placement Conference Room'],
+    minimapPos: { top: '38%', left: '36%' },
+    connections: {
+      forward: 'mb_1f_placement_head',
+      back: 'mb_1f_right'
+    },
+    hotspots: [
+      {
+        lon: 74,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'forward',
+        title: 'Placement Head Room',
+        subtitle: 'Enter Training & Placement Officer / Head Office',
+        targetScene: 'mb_1f_placement_head'
+      },
+      {
+        lon: 286,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'back',
+        title: 'Exit to 1st Floor Right Side Corridor',
+        subtitle: 'Return to 1st Floor Corridor & Stairwell Landing',
+        targetScene: 'mb_1f_right'
+      },
+      {
+        lon: 155,
+        lat: -6,
+        type: 'info',
+        title: 'Training & Placement Conference Hall',
+        subtitle: 'Corporate Briefings, Interviews & Pre-Placement Talks',
+        info: 'Dedicated conference hall in the Training & Placement Cell used for campus recruitment briefings, HR interviews, group discussions, and industry-academia meetings.'
+      }
+    ]
+  },
+  mb_1f_placement_head: {
+    id: 'mb_1f_placement_head',
+    section: 'hostel',
+    name: 'Placement Head Room',
+    subtitle: 'Office of the Head — Training & Placement Cell (1st Floor)',
+    category: 'Main Academic Block',
+    image: HOSTEL_IMAGES.mb1fPlacementHead,
+    hasImage: true,
+    initialLon: 180,
+    floorLabel: 'PLACEMENT HEAD',
+    breadcrumb: ['Main Block', '1st Floor', 'Placement Head Room'],
+    minimapPos: { top: '37%', left: '36%' },
+    connections: {
+      back: 'mb_1f_placement_conf'
+    },
+    hotspots: [
+      {
+        lon: 263,
+        lat: -10,
+        type: 'arrow',
+        arrowDir: 'back',
+        title: 'Exit to Placement Conference Room',
+        subtitle: 'Return to Training & Placement Conference Hall',
+        targetScene: 'mb_1f_placement_conf'
+      },
+      {
+        lon: 180,
+        lat: -6,
+        type: 'info',
+        title: 'Office of the Placement Head (T&P)',
+        subtitle: 'Career Guidance, Industry Relations & Campus Recruitment',
+        info: 'Executive cabin of the Training & Placement Head facilitating campus recruitment drives, corporate partnerships, internship coordination, and student placement counseling.'
       }
     ]
   },
