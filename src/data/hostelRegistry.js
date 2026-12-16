@@ -5089,8 +5089,8 @@ export const HOSTEL_VIEWPOINTS = {
         targetScene: 'mb_3f_way_to_ise_hod_1'
       },
       {
-        lon: 60,
-        lat: -10,
+        lon: 280,
+        lat: 5,
         type: 'arrow',
         arrowDir: 'right',
         title: 'CS(ICB) HOD Office',
